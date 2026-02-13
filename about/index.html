@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Zakiyudin</title>
+    <meta name="description"
+        content="About Zakiyudin Muhammad Syafiq — a junior developer focused on systems thinking, data flow, and building honest software.">
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;700&family=IBM+Plex+Sans:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- TAILWIND CONFIG -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#F4F3EF',
+                        surface: '#E6E4DE',
+                        ink: '#111111',
+                        muted: '#6B6B6B',
+                        accent: '#C1121F',
+                        surprise: '#B7F000',
+                    },
+                    fontFamily: {
+                        display: ['"IBM Plex Sans Condensed"', 'sans-serif'],
+                        body: ['"IBM Plex Sans"', 'sans-serif'],
+                    },
+                    animation: {
+                        'reveal': 'revealUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    },
+                    keyframes: {
+                        revealUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .reveal-text {
+                @apply opacity-0 translate-y-5;
+            }
+            .reveal-active {
+                @apply opacity-100 translate-y-0 transition-all duration-700 ease-out;
+            }
+        }
+    </style>
+    <style>
+        html.en .lang-id {
+            display: none !important;
+        }
+
+        html.id .lang-en {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-paper text-ink font-body antialiased selection:bg-surprise selection:text-ink min-h-screen flex flex-col justify-between">
+
+    <!-- NAV -->
+    <nav class="fixed top-0 w-full z-50 bg-paper border-b border-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <!-- Logo -->
+                <a href="../index.html"
+                    class="font-display font-bold text-xl tracking-tight hover:text-accent transition-colors">
+                    ZAKI.DEV
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="../index.html"
+                        class="text-sm font-medium uppercase tracking-wide hover:text-accent transition-colors">Home</a>
+                    <a href="../projects/index.html"
+                        class="text-sm font-medium uppercase tracking-wide hover:text-accent transition-colors">Projects</a>
+                    <a href="index.html" class="text-sm font-bold uppercase tracking-wide text-accent">About</a>
+                    <a href="../skills/index.html"
+                        class="text-sm font-medium uppercase tracking-wide hover:text-accent transition-colors">Skills</a>
+                    <a href="../contact/index.html"
+                        class="text-sm font-medium uppercase tracking-wide hover:text-accent transition-colors">Contact</a>
+                    <a href="../cv/index.html"
+                        class="px-4 py-2 border border-ink text-sm font-bold uppercase hover:bg-ink hover:text-white transition-colors">Download
+                        CV</a>
+                    <button data-lang-toggle
+                        class="px-3 py-1 border-2 border-accent text-sm font-mono font-bold text-accent hover:bg-accent hover:text-white transition-colors tracking-wider"
+                        aria-label="Switch language">ID</button>
+                </div>
+
+                <!-- Mobile: Lang Toggle + Hamburger -->
+                <div class="flex items-center space-x-3 md:hidden">
+                    <button data-lang-toggle
+                        class="px-2 py-1 border-2 border-accent text-xs font-mono font-bold text-accent hover:bg-accent hover:text-white transition-colors"
+                        aria-label="Switch language">ID</button>
+                    <button id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle navigation"
+                        class="p-2 text-ink hover:text-accent focus:outline-none border border-transparent focus:border-ink">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobileMenu"
+            class="hidden md:hidden fixed top-0 left-0 w-full h-screen bg-paper z-40 flex flex-col p-6 overflow-y-auto">
+
+            <div class="flex justify-between items-center mb-12">
+                <span class="font-display font-bold text-xl tracking-tight text-muted">MENU</span>
+                <button id="menuCloseBtn" aria-label="Close navigation"
+                    class="p-2 text-ink hover:text-accent focus:outline-none border border-transparent focus:border-ink">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="flex flex-col space-y-6">
+                <a href="../projects/index.html"
+                    class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">01</span>
+                    <span
+                        class="font-display text-4xl font-bold text-ink group-hover:text-accent group-hover:translate-x-2 transition-transform duration-200">Projects</span>
+                </a>
+                <a href="index.html" class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">02</span>
+                    <span
+                        class="font-display text-4xl font-bold text-accent group-hover:translate-x-2 transition-transform duration-200">About</span>
+                </a>
+                <a href="../skills/index.html" class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">03</span>
+                    <span
+                        class="font-display text-4xl font-bold text-ink group-hover:text-accent group-hover:translate-x-2 transition-transform duration-200">Skills</span>
+                </a>
+                <a href="../contact/index.html"
+                    class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">04</span>
+                    <span
+                        class="font-display text-4xl font-bold text-ink group-hover:text-accent group-hover:translate-x-2 transition-transform duration-200">Contact</span>
+                </a>
+                <a href="../cv/index.html" class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">05</span>
+                    <span
+                        class="font-display text-4xl font-bold text-ink group-hover:text-accent group-hover:translate-x-2 transition-transform duration-200">Download
+                        CV</span>
+                </a>
+            </nav>
+
+            <div class="mt-auto pt-12 text-sm text-muted font-mono">
+                <p>&copy; 2025 Zaki.Dev</p>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <main class="flex-grow pt-24 pb-20 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto">
+
+            <!-- =============================== -->
+            <!-- HEADER -->
+            <!-- =============================== -->
+            <header class="mb-20 reveal-text">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-end">
+                    <div class="lg:col-span-7">
+                        <span class="text-xs font-mono text-accent uppercase tracking-widest block mb-4">02 —
+                            About</span>
+                        <h1
+                            class="font-display font-bold text-6xl md:text-8xl uppercase tracking-tight leading-[0.85] text-ink">
+                            <span class="lang-en">The Person<br>Behind The Code</span>
+                            <span class="lang-id">Sosok Di<br>Balik Kode</span>
+                        </h1>
+                    </div>
+                    <div class="lg:col-span-5">
+                        <p class="text-xl md:text-2xl text-muted leading-relaxed border-l-2 border-accent pl-6">
+                            <span class="lang-en">Not a prodigy. Not a genius. Just someone who genuinely enjoys
+                                understanding
+                                how things work — and building them properly.</span>
+                            <span class="lang-id">Bukan jenius. Bukan prodigy. Hanya seseorang yang benar-benar
+                                menikmati
+                                memahami cara kerja sesuatu — dan membangunnya dengan benar.</span>
+                        </p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- =============================== -->
+            <!-- SECTION 01: INTRODUCTION -->
+            <!-- =============================== -->
+            <section class="mb-24">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+
+                    <!-- Identity Card -->
+                    <div class="lg:col-span-4 reveal-text">
+                        <div class="border-2 border-ink p-8">
+                            <span class="text-xs font-mono text-muted uppercase tracking-widest block mb-6"><span
+                                    class="lang-en">Identity File</span><span class="lang-id">Berkas
+                                    Identitas</span></span>
+
+                            <div class="space-y-5">
+                                <div class="border-b border-surface pb-3">
+                                    <span class="text-xs font-mono text-muted uppercase tracking-wider block mb-1"><span
+                                            class="lang-en">Name</span><span class="lang-id">Nama</span></span>
+                                    <span class="font-display font-bold text-lg uppercase">Zakiyudin Muhammad
+                                        Syafiq</span>
+                                </div>
+                                <div class="border-b border-surface pb-3">
+                                    <span class="text-xs font-mono text-muted uppercase tracking-wider block mb-1"><span
+                                            class="lang-en">Role</span><span class="lang-id">Peran</span></span>
+                                    <span class="font-display font-bold text-lg uppercase"><span class="lang-en">Junior
+                                            Software Developer</span><span class="lang-id">Pengembang Software
+                                            Junior</span></span>
+                                </div>
+                                <div class="border-b border-surface pb-3">
+                                    <span class="text-xs font-mono text-muted uppercase tracking-wider block mb-1"><span
+                                            class="lang-en">Focus</span><span class="lang-id">Fokus</span></span>
+                                    <span class="font-medium"><span class="lang-en">Web Apps, Backend Systems, Game
+                                            Dev</span><span class="lang-id">Aplikasi Web, Sistem Backend, Game
+                                            Dev</span></span>
+                                </div>
+                                <div class="border-b border-surface pb-3">
+                                    <span class="text-xs font-mono text-muted uppercase tracking-wider block mb-1"><span
+                                            class="lang-en">Location</span><span class="lang-id">Lokasi</span></span>
+                                    <span class="font-medium">Indonesia</span>
+                                </div>
+                                <div>
+                                    <span
+                                        class="text-xs font-mono text-muted uppercase tracking-wider block mb-1">Status</span>
+                                    <div class="flex items-center">
+                                        <span class="w-2 h-2 rounded-full bg-surprise mr-2 animate-pulse"></span>
+                                        <span class="font-bold text-sm"><span class="lang-en">Open to
+                                                Opportunities</span><span class="lang-id">Terbuka untuk
+                                                Peluang</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bio Text -->
+                    <div class="lg:col-span-8 reveal-text">
+                        <div class="space-y-8">
+                            <div>
+                                <h2
+                                    class="font-display font-bold text-2xl md:text-3xl uppercase mb-4 flex items-baseline space-x-3">
+                                    <span class="text-accent font-mono text-sm">01</span>
+                                    <span><span class="lang-en">Who I Am</span><span class="lang-id">Siapa
+                                            Saya</span></span>
+                                </h2>
+                                <p class="text-lg leading-relaxed text-ink/90 lang-en">
+                                    I'm Zakiyudin — a junior developer from Indonesia who's genuinely passionate
+                                    about understanding how software systems work under the hood. I don't just
+                                    write code to make things look pretty; I care about the <strong>structures,
+                                        data flows, and logical foundations</strong> that make applications
+                                    actually function.
+                                </p>
+                                <p class="text-lg leading-relaxed text-ink/90 lang-id">
+                                    Saya Zakiyudin — seorang developer junior dari Indonesia yang benar-benar antusias
+                                    untuk memahami cara kerja sistem software secara mendalam. Saya tidak hanya
+                                    menulis kode agar terlihat bagus; saya peduli dengan <strong>struktur,
+                                        alur data, dan fondasi logika</strong> yang membuat aplikasi
+                                    benar-benar berfungsi.
+                                </p>
+                                <p class="text-lg leading-relaxed text-ink/90 mt-4 lang-en">
+                                    My journey started with curiosity — tinkering with web pages, then exploring
+                                    backend logic with Laravel, and eventually building interactive environments
+                                    in Roblox Studio. Each project taught me something fundamental about how
+                                    systems think.
+                                </p>
+                                <p class="text-lg leading-relaxed text-ink/90 mt-4 lang-id">
+                                    Perjalanan saya dimulai dari rasa ingin tahu — mengutak-atik halaman web, lalu
+                                    menjelajahi
+                                    logika backend dengan Laravel, dan akhirnya membangun lingkungan interaktif
+                                    di Roblox Studio. Setiap proyek mengajarkan saya sesuatu yang fundamental tentang
+                                    cara
+                                    sistem berpikir.
+                                </p>
+                            </div>
+
+                            <div>
+                                <h2
+                                    class="font-display font-bold text-2xl md:text-3xl uppercase mb-4 flex items-baseline space-x-3">
+                                    <span class="text-accent font-mono text-sm">02</span>
+                                    <span><span class="lang-en">How I Think</span><span class="lang-id">Cara Saya
+                                            Berpikir</span></span>
+                                </h2>
+                                <p class="text-lg leading-relaxed text-ink/90 lang-en">
+                                    I believe in <strong>schema-first thinking</strong> — understanding the data
+                                    model before touching a single line of code. Whether it's a marketplace
+                                    transaction flow or a game state machine, I always ask: <em>"What are the
+                                        entities? How do they relate? What can go wrong?"</em>
+                                </p>
+                                <p class="text-lg leading-relaxed text-ink/90 lang-id">
+                                    Saya percaya pada <strong>schema-first thinking</strong> — memahami model data
+                                    sebelum menyentuh satu baris kode pun. Baik itu alur transaksi marketplace
+                                    atau state machine game, saya selalu bertanya: <em>"Apa saja entitasnya?
+                                        Bagaimana hubungannya? Apa yang bisa salah?"</em>
+                                </p>
+                                <p class="text-lg leading-relaxed text-ink/90 mt-4 lang-en">
+                                    This approach isn't something I read in a book — it's a discipline I
+                                    developed through debugging my own mistakes across multiple projects.
+                                </p>
+                                <p class="text-lg leading-relaxed text-ink/90 mt-4 lang-id">
+                                    Pendekatan ini bukan sesuatu yang saya baca dari buku — ini adalah disiplin yang
+                                    saya kembangkan melalui debugging kesalahan saya sendiri di berbagai proyek.
+                                </p>
+                            </div>
+
+                            <div>
+                                <h2
+                                    class="font-display font-bold text-2xl md:text-3xl uppercase mb-4 flex items-baseline space-x-3">
+                                    <span class="text-accent font-mono text-sm">03</span>
+                                    <span><span class="lang-en">What Drives Me</span><span class="lang-id">Apa yang
+                                            Memotivasi Saya</span></span>
+                                </h2>
+                                <p class="text-lg leading-relaxed text-ink/90 lang-en">
+                                    I'm not motivated by hype or trends. I'm motivated by <strong>clarity</strong>.
+                                    Understanding <em>why</em> something works is more valuable to me than knowing
+                                    <em>how</em> to make it work. Every project I take on is a chance to deepen
+                                    that understanding.
+                                </p>
+                                <p class="text-lg leading-relaxed text-ink/90 lang-id">
+                                    Saya tidak termotivasi oleh hype atau tren. Saya termotivasi oleh
+                                    <strong>kejelasan</strong>.
+                                    Memahami <em>mengapa</em> sesuatu bekerja lebih berharga bagi saya daripada
+                                    mengetahui
+                                    <em>cara</em> membuatnya bekerja. Setiap proyek yang saya ambil adalah kesempatan
+                                    untuk memperdalam
+                                    pemahaman itu.
+                                </p>
+                                <p class="text-lg leading-relaxed text-ink/90 mt-4 lang-en">
+                                    I know I'm still early in my career, and I'm completely honest about that.
+                                    But I also know that my foundation is solid — because I've questioned every
+                                    assumption along the way.
+                                </p>
+                                <p class="text-lg leading-relaxed text-ink/90 mt-4 lang-id">
+                                    Saya tahu saya masih di awal karir, dan saya sepenuhnya jujur tentang itu.
+                                    Tapi saya juga tahu bahwa fondasi saya kuat — karena saya telah mempertanyakan
+                                    setiap
+                                    asumsi di sepanjang jalan.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- =============================== -->
+            <!-- SECTION 02: VALUES -->
+            <!-- =============================== -->
+            <section class="mb-24">
+                <div class="flex items-baseline space-x-4 mb-10 border-b-2 border-ink pb-4 reveal-text">
+                    <span class="font-mono text-sm font-bold text-accent">04</span>
+                    <h2 class="font-display font-bold text-3xl md:text-4xl uppercase tracking-tight">
+                        <span class="lang-en">Core Values</span>
+                        <span class="lang-id">Nilai Inti</span>
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-0 border border-ink reveal-text">
+
+                    <div
+                        class="p-8 md:p-10 border-b md:border-b-0 md:border-r border-ink group hover:bg-ink transition-colors duration-500">
+                        <span
+                            class="font-mono text-6xl md:text-7xl font-bold text-surface group-hover:text-white/10 transition-colors duration-500 block mb-4 leading-none">01</span>
+                        <h3
+                            class="font-display font-bold text-xl uppercase mb-3 group-hover:text-white transition-colors duration-500">
+                            <span class="lang-en">Honesty Over Hype</span><span class="lang-id">Kejujuran Di Atas
+                                Hype</span>
+                        </h3>
+                        <p
+                            class="text-sm text-muted leading-relaxed group-hover:text-white/70 transition-colors duration-500 lang-en">
+                            I don't exaggerate my skills or pretend to know things I haven't tested.
+                            What you see in my portfolio is exactly what I can do — no more, no less.
+                        </p>
+                        <p
+                            class="text-sm text-muted leading-relaxed group-hover:text-white/70 transition-colors duration-500 lang-id">
+                            Saya tidak melebih-lebihkan kemampuan atau berpura-pura tahu hal yang belum saya uji.
+                            Apa yang Anda lihat di portofolio ini persis seperti apa yang bisa saya lakukan — tidak
+                            lebih, tidak kurang.
+                        </p>
+                    </div>
+
+                    <div
+                        class="p-8 md:p-10 border-b md:border-b-0 md:border-r border-ink group hover:bg-ink transition-colors duration-500">
+                        <span
+                            class="font-mono text-6xl md:text-7xl font-bold text-surface group-hover:text-white/10 transition-colors duration-500 block mb-4 leading-none">02</span>
+                        <h3
+                            class="font-display font-bold text-xl uppercase mb-3 group-hover:text-white transition-colors duration-500">
+                            <span class="lang-en">Systems Before Screens</span><span class="lang-id">Sistem Sebelum
+                                Tampilan</span>
+                        </h3>
+                        <p
+                            class="text-sm text-muted leading-relaxed group-hover:text-white/70 transition-colors duration-500 lang-en">
+                            I prioritize understanding the underlying system architecture before
+                            worrying about the interface. A beautiful UI on a broken foundation is worthless.
+                        </p>
+                        <p
+                            class="text-sm text-muted leading-relaxed group-hover:text-white/70 transition-colors duration-500 lang-id">
+                            Saya memprioritaskan pemahaman arsitektur sistem sebelum
+                            mengkhawatirkan antarmuka. UI yang indah di atas fondasi yang rusak tidak ada artinya.
+                        </p>
+                    </div>
+
+                    <div class="p-8 md:p-10 group hover:bg-ink transition-colors duration-500">
+                        <span
+                            class="font-mono text-6xl md:text-7xl font-bold text-surface group-hover:text-white/10 transition-colors duration-500 block mb-4 leading-none">03</span>
+                        <h3
+                            class="font-display font-bold text-xl uppercase mb-3 group-hover:text-white transition-colors duration-500">
+                            <span class="lang-en">Growth Through Building</span><span class="lang-id">Tumbuh Melalui
+                                Membangun</span>
+                        </h3>
+                        <p
+                            class="text-sm text-muted leading-relaxed group-hover:text-white/70 transition-colors duration-500 lang-en">
+                            I learn by doing. Every project — successful or not — adds to my understanding.
+                            I treat mistakes as data points, not failures.
+                        </p>
+                        <p
+                            class="text-sm text-muted leading-relaxed group-hover:text-white/70 transition-colors duration-500 lang-id">
+                            Saya belajar dengan melakukan. Setiap proyek — berhasil atau tidak — menambah pemahaman
+                            saya.
+                            Saya memperlakukan kesalahan sebagai data, bukan kegagalan.
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- =============================== -->
+            <!-- SECTION 03: JOURNEY TIMELINE -->
+            <!-- =============================== -->
+            <section class="mb-24">
+                <div class="flex items-baseline space-x-4 mb-10 border-b-2 border-ink pb-4 reveal-text">
+                    <span class="font-mono text-sm font-bold text-accent">05</span>
+                    <h2 class="font-display font-bold text-3xl md:text-4xl uppercase tracking-tight">
+                        <span class="lang-en">Journey So Far</span>
+                        <span class="lang-id">Perjalanan Sejauh Ini</span>
+                    </h2>
+                </div>
+
+                <div class="space-y-0 border-l-2 border-ink ml-4 md:ml-8">
+
+                    <!-- 2023 -->
+                    <div class="relative pl-8 md:pl-12 pb-12 reveal-text">
+                        <div class="absolute -left-[9px] top-1 w-4 h-4 bg-ink border-2 border-ink"></div>
+                        <div class="flex items-baseline space-x-4 mb-3">
+                            <span class="font-mono text-sm font-bold text-accent">2023</span>
+                            <h3 class="font-display font-bold text-xl uppercase"><span class="lang-en">The
+                                    Beginning</span><span class="lang-id">Awal Mula</span></h3>
+                        </div>
+                        <p class="text-base text-muted leading-relaxed max-w-2xl lang-en">
+                            Started learning web development fundamentals — HTML, CSS, and JavaScript.
+                            Built <strong>EcoQuest: Mission Earth</strong>, a simple browser game that
+                            taught me about DOM manipulation, event-driven logic, and separating
+                            data from presentation.
+                        </p>
+                        <p class="text-base text-muted leading-relaxed max-w-2xl lang-id">
+                            Mulai belajar dasar-dasar pengembangan web — HTML, CSS, dan JavaScript.
+                            Membuat <strong>EcoQuest: Mission Earth</strong>, sebuah game browser sederhana yang
+                            mengajarkan saya tentang manipulasi DOM, logika event-driven, dan memisahkan
+                            data dari presentasi.
+                        </p>
+                        <div class="mt-3 flex flex-wrap gap-2">
+                            <span class="text-xs font-mono bg-surface px-2 py-1">HTML</span>
+                            <span class="text-xs font-mono bg-surface px-2 py-1">CSS</span>
+                            <span class="text-xs font-mono bg-surface px-2 py-1">JavaScript</span>
+                        </div>
+                    </div>
+
+                    <!-- 2023-2024 -->
+                    <div class="relative pl-8 md:pl-12 pb-12 reveal-text">
+                        <div class="absolute -left-[9px] top-1 w-4 h-4 bg-ink border-2 border-ink"></div>
+                        <div class="flex items-baseline space-x-4 mb-3">
+                            <span class="font-mono text-sm font-bold text-accent">2023–2024</span>
+                            <h3 class="font-display font-bold text-xl uppercase"><span class="lang-en">Game
+                                    Development</span><span class="lang-id">Pengembangan Game</span></h3>
+                        </div>
+                        <p class="text-base text-muted leading-relaxed max-w-2xl lang-en">
+                            Explored 3D environment building in <strong>Roblox Studio</strong>. Created
+                            an office map and a retail store, learning Lua scripting, spatial design,
+                            lighting systems, and interactive object logic.
+                        </p>
+                        <p class="text-base text-muted leading-relaxed max-w-2xl lang-id">
+                            Menjelajahi pembangunan lingkungan 3D di <strong>Roblox Studio</strong>. Membuat
+                            peta kantor dan toko retail, belajar scripting Lua, desain spasial,
+                            sistem pencahayaan, dan logika objek interaktif.
+                        </p>
+                        <div class="mt-3 flex flex-wrap gap-2">
+                            <span class="text-xs font-mono bg-surface px-2 py-1">Roblox Studio</span>
+                            <span class="text-xs font-mono bg-surface px-2 py-1">Lua</span>
+                            <span class="text-xs font-mono bg-surface px-2 py-1">3D Design</span>
+                        </div>
+                    </div>
+
+                    <!-- 2024 -->
+                    <div class="relative pl-8 md:pl-12 pb-12 reveal-text">
+                        <div class="absolute -left-[9px] top-1 w-4 h-4 bg-accent border-2 border-accent"></div>
+                        <div class="flex items-baseline space-x-4 mb-3">
+                            <span class="font-mono text-sm font-bold text-accent">2024</span>
+                            <h3 class="font-display font-bold text-xl uppercase"><span class="lang-en">Backend &amp;
+                                    Systems</span><span class="lang-id">Backend &amp; Sistem</span></h3>
+                        </div>
+                        <p class="text-base text-muted leading-relaxed max-w-2xl lang-en">
+                            Took the leap into backend development. Built <strong>EcoMart</strong> —
+                            a full marketplace prototype with Laravel, MySQL, authentication, role-based
+                            access control, and transactional data flow. This was the project that
+                            solidified my systems thinking approach.
+                        </p>
+                        <p class="text-base text-muted leading-relaxed max-w-2xl lang-id">
+                            Melangkah ke pengembangan backend. Membuat <strong>EcoMart</strong> —
+                            prototipe marketplace lengkap dengan Laravel, MySQL, autentikasi, kontrol akses
+                            berbasis peran, dan alur data transaksional. Ini adalah proyek yang
+                            memantapkan pendekatan systems thinking saya.
+                        </p>
+                        <div class="mt-3 flex flex-wrap gap-2">
+                            <span class="text-xs font-mono bg-surface px-2 py-1">Laravel</span>
+                            <span class="text-xs font-mono bg-surface px-2 py-1">MySQL</span>
+                            <span class="text-xs font-mono bg-surface px-2 py-1">Tailwind</span>
+                            <span class="text-xs font-mono bg-surface px-2 py-1">MVC</span>
+                        </div>
+                    </div>
+
+                    <!-- 2025 -->
+                    <div class="relative pl-8 md:pl-12 reveal-text">
+                        <div
+                            class="absolute -left-[9px] top-1 w-4 h-4 bg-surprise border-2 border-surprise animate-pulse">
+                        </div>
+                        <div class="flex items-baseline space-x-4 mb-3">
+                            <span class="font-mono text-sm font-bold text-accent">2025</span>
+                            <h3 class="font-display font-bold text-xl uppercase"><span class="lang-en">Now &amp;
+                                    Next</span><span class="lang-id">Sekarang &amp; Selanjutnya</span></h3>
+                        </div>
+                        <p class="text-base text-muted leading-relaxed max-w-2xl lang-en">
+                            Building this portfolio to document my journey honestly.
+                            Currently exploring RESTful API design, deployment workflows, and modern
+                            frontend frameworks. Actively looking for opportunities to grow inside
+                            a real development team.
+                        </p>
+                        <p class="text-base text-muted leading-relaxed max-w-2xl lang-id">
+                            Membangun portofolio ini untuk mendokumentasikan perjalanan saya dengan jujur.
+                            Saat ini sedang menjelajahi desain RESTful API, alur kerja deployment, dan
+                            framework frontend modern. Aktif mencari peluang untuk berkembang di dalam
+                            tim pengembangan nyata.
+                        </p>
+                        <div class="mt-3 flex flex-wrap gap-2">
+                            <span class="text-xs font-mono bg-surface px-2 py-1">API Design</span>
+                            <span class="text-xs font-mono bg-surface px-2 py-1">DevOps</span>
+                            <span class="text-xs font-mono bg-surface px-2 py-1">React / Vue</span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- =============================== -->
+            <!-- CLOSING STATEMENT -->
+            <!-- =============================== -->
+            <section class="mb-12 reveal-text">
+                <div class="bg-ink text-white p-8 md:p-12">
+                    <div class="max-w-3xl">
+                        <span
+                            class="text-xs font-mono text-surprise uppercase tracking-widest block mb-4">Statement</span>
+                        <blockquote class="font-display font-bold text-2xl md:text-4xl uppercase leading-tight mb-6">
+                            <span class="lang-en">"I'm not looking for shortcuts.
+                                I'm looking for the right foundation
+                                to build a real career on."</span>
+                            <span class="lang-id">"Saya tidak mencari jalan pintas.
+                                Saya mencari fondasi yang tepat
+                                untuk membangun karir nyata."</span>
+                        </blockquote>
+                        <p class="text-white/60 text-lg mb-8">
+                            <span class="lang-en">If you value honesty, curiosity, and genuine effort over flashy
+                                resumes,
+                                I'd love to have a conversation.</span>
+                            <span class="lang-id">Jika Anda menghargai kejujuran, rasa ingin tahu, dan upaya tulus di
+                                atas resume yang mencolok,
+                                saya akan senang untuk berbincang.</span>
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-6">
+                            <a href="../contact/index.html"
+                                class="inline-flex items-center text-lg font-display font-bold uppercase border-b-2 border-white pb-1 hover:text-surprise hover:border-surprise transition-colors group">
+                                <span class="lang-en">Get in Touch</span><span class="lang-id">Hubungi Saya</span>
+                                <span class="ml-2 group-hover:translate-x-1 transition-transform">&rarr;</span>
+                            </a>
+                            <a href="../projects/index.html"
+                                class="inline-flex items-center text-lg font-body text-white/60 hover:text-white transition-colors">
+                                <span class="lang-en">View My Work</span><span class="lang-id">Lihat Karya Saya</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-surface py-8 mt-auto">
+        <div
+            class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center text-muted text-sm font-mono">
+            <p>&copy; 2025 Zaki.Dev</p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                <a href="https://github.com/zakiyudin" target="_blank"
+                    class="hover:text-ink transition-colors">GitHub</a>
+                <a href="https://linkedin.com/in/zakiyudin" target="_blank"
+                    class="hover:text-ink transition-colors">LinkedIn</a>
+                <a href="mailto:zakiyudin@example.com" class="hover:text-ink transition-colors">Email</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- APP SCRIPT -->
+    <script src="../assets/app.js"></script>
+    <script src="../assets/lang.js"></script>
+</body>
+
+</html>

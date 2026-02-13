@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeltingPop — Virtual Community Space | Zakiyudin</title>
+    <meta name="description"
+        content="Case study: MeltingPop — a Roblox virtual community space built for Infipop. Featuring music player, dance area, photobooth, podcast room, and interactive experiences.">
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;700&family=IBM+Plex+Sans:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- TAILWIND CONFIG -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#F4F3EF',
+                        surface: '#E6E4DE',
+                        ink: '#111111',
+                        muted: '#6B6B6B',
+                        accent: '#C1121F',
+                        surprise: '#B7F000',
+                    },
+                    fontFamily: {
+                        display: ['"IBM Plex Sans Condensed"', 'sans-serif'],
+                        body: ['"IBM Plex Sans"', 'sans-serif'],
+                    },
+                    animation: {
+                        'reveal': 'revealUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    },
+                    keyframes: {
+                        revealUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .reveal-text {
+                @apply opacity-0 translate-y-5;
+            }
+            .reveal-active {
+                @apply opacity-100 translate-y-0 transition-all duration-700 ease-out;
+            }
+        }
+    </style>
+    <style>
+        html.en .lang-id {
+            display: none !important;
+        }
+
+        html.id .lang-en {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-paper text-ink font-body antialiased selection:bg-surprise selection:text-ink min-h-screen flex flex-col justify-between">
+
+    <!-- NAV -->
+    <nav class="fixed top-0 w-full z-50 bg-paper border-b border-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <a href="../index.html"
+                    class="font-display font-bold text-xl tracking-tight hover:text-accent transition-colors">
+                    ZAKI.DEV
+                </a>
+
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="../index.html"
+                        class="text-sm font-medium uppercase tracking-wide hover:text-accent transition-colors">Home</a>
+                    <a href="index.html" class="text-sm font-bold uppercase tracking-wide text-accent">Projects</a>
+                    <a href="../about/index.html"
+                        class="text-sm font-medium uppercase tracking-wide hover:text-accent transition-colors">About</a>
+                    <a href="../skills/index.html"
+                        class="text-sm font-medium uppercase tracking-wide hover:text-accent transition-colors">Skills</a>
+                    <a href="../contact/index.html"
+                        class="text-sm font-medium uppercase tracking-wide hover:text-accent transition-colors">Contact</a>
+                    <a href="../cv/index.html"
+                        class="px-4 py-2 border border-ink text-sm font-bold uppercase hover:bg-ink hover:text-white transition-colors">Download
+                        CV</a>
+                    <button data-lang-toggle
+                        class="px-3 py-1 border-2 border-accent text-sm font-mono font-bold text-accent hover:bg-accent hover:text-white transition-colors tracking-wider"
+                        aria-label="Switch language">ID</button>
+                </div>
+
+                <!-- Mobile: Lang Toggle + Hamburger -->
+                <div class="flex items-center space-x-3 md:hidden">
+                    <button data-lang-toggle
+                        class="px-2 py-1 border-2 border-accent text-xs font-mono font-bold text-accent hover:bg-accent hover:text-white transition-colors"
+                        aria-label="Switch language">ID</button>
+                    <button id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle navigation"
+                        class="p-2 text-ink hover:text-accent focus:outline-none border border-transparent focus:border-ink">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobileMenu"
+            class="hidden md:hidden fixed top-0 left-0 w-full h-screen bg-paper z-40 flex flex-col p-6 overflow-y-auto">
+            <div class="flex justify-between items-center mb-12">
+                <span class="font-display font-bold text-xl tracking-tight text-muted">MENU</span>
+                <button id="menuCloseBtn" aria-label="Close navigation"
+                    class="p-2 text-ink hover:text-accent focus:outline-none border border-transparent focus:border-ink">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+            <nav class="flex flex-col space-y-6">
+                <a href="index.html" class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">01</span>
+                    <span
+                        class="font-display text-4xl font-bold text-accent group-hover:translate-x-2 transition-transform duration-200">Projects</span>
+                </a>
+                <a href="../about/index.html" class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">02</span>
+                    <span
+                        class="font-display text-4xl font-bold text-ink group-hover:text-accent group-hover:translate-x-2 transition-transform duration-200">About</span>
+                </a>
+                <a href="../skills/index.html" class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">03</span>
+                    <span
+                        class="font-display text-4xl font-bold text-ink group-hover:text-accent group-hover:translate-x-2 transition-transform duration-200">Skills</span>
+                </a>
+                <a href="../contact/index.html"
+                    class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">04</span>
+                    <span
+                        class="font-display text-4xl font-bold text-ink group-hover:text-accent group-hover:translate-x-2 transition-transform duration-200">Contact</span>
+                </a>
+                <a href="../cv/index.html" class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">05</span>
+                    <span
+                        class="font-display text-4xl font-bold text-ink group-hover:text-accent group-hover:translate-x-2 transition-transform duration-200">Download
+                        CV</span>
+                </a>
+            </nav>
+            <div class="mt-auto pt-12 text-sm text-muted font-mono">
+                <p>&copy; 2025 Zaki.Dev</p>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <main class="flex-grow pt-24 pb-20 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto">
+
+            <!-- Back Link -->
+            <a href="index.html"
+                class="inline-flex items-center text-sm font-mono text-muted hover:text-ink transition-colors mb-10 group">
+                <span class="mr-2 group-hover:-translate-x-1 transition-transform">&larr;</span>
+                All Projects
+            </a>
+
+            <!-- =============================== -->
+            <!-- HEADER -->
+            <!-- =============================== -->
+            <header class="mb-16 reveal-text">
+                <div class="flex items-center space-x-3 mb-4">
+                    <span class="px-3 py-1 bg-surprise text-ink text-xs font-mono font-bold uppercase"><span
+                            class="lang-en">Client
+                            Project</span><span class="lang-id">Proyek
+                            Klien</span></span>
+                    <span class="px-3 py-1 border border-ink text-xs font-mono font-bold uppercase"><span
+                            class="lang-en">Published on
+                            Roblox</span><span class="lang-id">Dipublikasikan di
+                            Roblox</span></span>
+                </div>
+                <h1
+                    class="font-display font-bold text-6xl md:text-8xl lg:text-[9rem] uppercase tracking-tight leading-[0.85] text-ink mb-6">
+                    Melting<br>Pop
+                </h1>
+                <p class="text-xl md:text-2xl text-muted max-w-3xl border-l-2 border-accent pl-6">
+                    <span class="lang-en">A virtual community space on Roblox — built for Infipop as an interactive
+                        adaptation of the MeltingPop brand. Featuring music player, dance area,
+                        photobooth, podcast room, and more.</span>
+                    <span class="lang-id">Ruang komunitas virtual di Roblox — dibangun untuk Infipop sebagai adaptasi
+                        interaktif
+                        dari brand MeltingPop. Dilengkapi pemutar musik, area dansa,
+                        photobooth, ruang podcast, dan lainnya.</span>
+                </p>
+            </header>
+
+            <!-- =============================== -->
+            <!-- PROJECT META -->
+            <!-- =============================== -->
+            <section class="mb-16 reveal-text">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-0 border border-ink">
+                    <div class="p-6 border-b md:border-b-0 md:border-r border-ink">
+                        <span class="text-xs font-mono text-muted uppercase tracking-wider block mb-1">Client</span>
+                        <span class="font-display font-bold text-lg uppercase">Infipop</span>
+                    </div>
+                    <div class="p-6 border-b md:border-b-0 md:border-r border-ink">
+                        <span class="text-xs font-mono text-muted uppercase tracking-wider block mb-1"><span
+                                class="lang-en">My Role</span><span class="lang-id">Peran Saya</span></span>
+                        <span class="font-display font-bold text-lg uppercase">Scripter</span>
+                    </div>
+                    <div class="p-6 border-b md:border-b-0 md:border-r border-ink">
+                        <span class="text-xs font-mono text-muted uppercase tracking-wider block mb-1"><span
+                                class="lang-en">Team</span><span class="lang-id">Tim</span></span>
+                        <span class="font-display font-bold text-lg uppercase"><span class="lang-en">3
+                                People</span><span class="lang-id">3 Orang</span></span>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-mono text-muted uppercase tracking-wider block mb-1"><span
+                                class="lang-en">Year</span><span class="lang-id">Tahun</span></span>
+                        <span class="font-display font-bold text-lg uppercase">2025</span>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex flex-wrap gap-2">
+                    <span class="text-sm font-mono bg-surface px-3 py-1">Roblox Studio</span>
+                    <span class="text-sm font-mono bg-surface px-3 py-1">Lua</span>
+                    <span class="text-sm font-mono bg-surface px-3 py-1">3D Environment</span>
+                    <span class="text-sm font-mono bg-surface px-3 py-1">Interactive Systems</span>
+                    <span class="text-sm font-mono bg-surface px-3 py-1">Team Collaboration</span>
+                </div>
+            </section>
+
+            <!-- =============================== -->
+            <!-- SECTION 01: THE BRIEF -->
+            <!-- =============================== -->
+            <section class="mb-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
+                    <div class="lg:col-span-4 reveal-text">
+                        <span class="font-mono text-sm font-bold text-accent block mb-2">01</span>
+                        <h2 class="font-display font-bold text-3xl md:text-4xl uppercase tracking-tight">
+                            <span class="lang-en">The Brief</span>
+                            <span class="lang-id">Ringkasan Proyek</span>
+                        </h2>
+                    </div>
+                    <div class="lg:col-span-8 reveal-text">
+                        <p class="text-lg leading-relaxed text-ink/90 mb-6">
+                            <span class="lang-en"><strong>Infipop</strong> is a digital media platform that amplifies
+                                the voices of
+                                Indonesian youth through culturally resonant content, community events, and creative
+                                initiatives. They wanted to extend their brand presence into the metaverse —
+                                specifically
+                                Roblox — by creating an interactive virtual world where their community could
+                                hang out, discover content, and engage with each other.</span>
+                            <span class="lang-id"><strong>Infipop</strong> adalah platform media digital yang memperkuat
+                                suara
+                                anak muda Indonesia melalui konten yang relevan secara budaya, acara komunitas, dan
+                                inisiatif kreatif.
+                                Mereka ingin memperluas kehadiran brand mereka ke metaverse — khususnya
+                                Roblox — dengan menciptakan dunia virtual interaktif di mana komunitas mereka bisa
+                                berkumpul, menemukan konten, dan berinteraksi satu sama lain.</span>
+                        </p>
+                        <p class="text-lg leading-relaxed text-ink/90">
+                            <span class="lang-en">The goal: build a <strong>virtual community space</strong> that
+                                captures the energy
+                                and identity of MeltingPop — a brand under the Infipop umbrella. Not just a static
+                                showroom, but a living, interactive environment where visitors can actually
+                                <em>do things</em>.</span>
+                            <span class="lang-id">Tujuannya: membangun <strong>ruang komunitas virtual</strong> yang
+                                menangkap energi
+                                dan identitas MeltingPop — brand di bawah naungan Infipop. Bukan sekadar showroom
+                                statis,
+                                tapi lingkungan interaktif yang hidup di mana pengunjung bisa benar-benar
+                                <em>melakukan sesuatu</em>.</span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================== -->
+            <!-- SECTION 02: WHAT WE BUILT -->
+            <!-- =============================== -->
+            <section class="mb-16">
+                <div class="flex items-baseline space-x-4 mb-10 border-b-2 border-ink pb-4 reveal-text">
+                    <span class="font-mono text-sm font-bold text-accent">02</span>
+                    <h2 class="font-display font-bold text-3xl md:text-4xl uppercase tracking-tight">
+                        <span class="lang-en">What We Built</span>
+                        <span class="lang-id">Apa yang Kami Bangun</span>
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-0 border border-ink">
+
+                    <!-- Music Player -->
+                    <div
+                        class="p-8 border-b md:border-r border-ink group hover:bg-ink transition-colors duration-500 reveal-text">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <span class="text-2xl">🎵</span>
+                            <h3
+                                class="font-display font-bold text-xl uppercase group-hover:text-white transition-colors duration-500">
+                                Music Player</h3>
+                        </div>
+                        <p
+                            class="text-sm text-muted leading-relaxed group-hover:text-white/70 transition-colors duration-500">
+                            <span class="lang-en">In-game music system that lets players browse and play tracks.
+                                Scripted with Lua
+                                to handle audio playback, volume control, and track selection UI.</span>
+                            <span class="lang-id">Sistem musik dalam game yang memungkinkan pemain menjelajahi dan
+                                memutar lagu. Ditulis dengan Lua
+                                untuk menangani pemutaran audio, kontrol volume, dan UI pemilihan lagu.</span>
+                        </p>
+                    </div>
+
+                    <!-- Dance Area -->
+                    <div class="p-8 border-b border-ink group hover:bg-ink transition-colors duration-500 reveal-text">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <span class="text-2xl">💃</span>
+                            <h3
+                                class="font-display font-bold text-xl uppercase group-hover:text-white transition-colors duration-500">
+                                Dance Area</h3>
+                        </div>
+                        <p
+                            class="text-sm text-muted leading-relaxed group-hover:text-white/70 transition-colors duration-500">
+                            <span class="lang-en">A dedicated zone where players can trigger dance animations.
+                                Synchronized with the
+                                music player for a cohesive party-like atmosphere.</span>
+                            <span class="lang-id">Zona khusus di mana pemain bisa memicu animasi dansa. Disinkronkan
+                                dengan
+                                pemutar musik untuk suasana pesta yang kohesif.</span>
+                        </p>
+                    </div>
+
+                    <!-- Photobooth -->
+                    <div
+                        class="p-8 border-b md:border-r border-ink group hover:bg-ink transition-colors duration-500 reveal-text">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <span class="text-2xl">📸</span>
+                            <h3
+                                class="font-display font-bold text-xl uppercase group-hover:text-white transition-colors duration-500">
+                                Photobooth</h3>
+                        </div>
+                        <p
+                            class="text-sm text-muted leading-relaxed group-hover:text-white/70 transition-colors duration-500">
+                            <span class="lang-en">Interactive photobooth area with custom backdrops and poses. Players
+                                can position
+                                their avatars and capture moments within the virtual space.</span>
+                            <span class="lang-id">Area photobooth interaktif dengan latar dan pose kustom. Pemain bisa
+                                memposisikan
+                                avatar mereka dan mengabadikan momen di ruang virtual.</span>
+                        </p>
+                    </div>
+
+                    <!-- Podcast Room -->
+                    <div class="p-8 border-b border-ink group hover:bg-ink transition-colors duration-500 reveal-text">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <span class="text-2xl">🎙️</span>
+                            <h3
+                                class="font-display font-bold text-xl uppercase group-hover:text-white transition-colors duration-500">
+                                Podcast Room</h3>
+                        </div>
+                        <p
+                            class="text-sm text-muted leading-relaxed group-hover:text-white/70 transition-colors duration-500">
+                            <span class="lang-en">A dedicated podcast listening space where visitors can sit, relax, and
+                                engage with
+                                audio content — bridging Infipop's real-world media into the virtual world.</span>
+                            <span class="lang-id">Ruang mendengarkan podcast khusus di mana pengunjung bisa duduk,
+                                bersantai, dan menikmati
+                                konten audio — menjembatani media dunia nyata Infipop ke dunia virtual.</span>
+                        </p>
+                    </div>
+
+                    <!-- Community Hangout -->
+                    <div
+                        class="p-8 md:border-r border-ink group hover:bg-ink transition-colors duration-500 reveal-text">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <span class="text-2xl">🏠</span>
+                            <h3
+                                class="font-display font-bold text-xl uppercase group-hover:text-white transition-colors duration-500">
+                                Community Hangout</h3>
+                        </div>
+                        <p
+                            class="text-sm text-muted leading-relaxed group-hover:text-white/70 transition-colors duration-500">
+                            <span class="lang-en">Open social spaces designed for casual hangouts — seating areas,
+                                ambient lighting,
+                                and spatial design that encourages exploration and social interaction.</span>
+                            <span class="lang-id">Ruang sosial terbuka yang dirancang untuk nongkrong santai — area
+                                duduk, pencahayaan ambient,
+                                dan desain spasial yang mendorong eksplorasi dan interaksi sosial.</span>
+                        </p>
+                    </div>
+
+                    <!-- And More -->
+                    <div class="p-8 group hover:bg-ink transition-colors duration-500 reveal-text">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <span class="text-2xl">✨</span>
+                            <h3
+                                class="font-display font-bold text-xl uppercase group-hover:text-white transition-colors duration-500">
+                                And More<span class="lang-en"></span><span class="lang-id"></span></h3>
+                        </div>
+                        <p
+                            class="text-sm text-muted leading-relaxed group-hover:text-white/70 transition-colors duration-500">
+                            <span class="lang-en">Additional interactive elements, triggers, proximity prompts, lighting
+                                systems,
+                                and environmental details that bring the MeltingPop brand to life in 3D.</span>
+                            <span class="lang-id">Elemen interaktif tambahan, trigger, proximity prompt, sistem
+                                pencahayaan,
+                                dan detail lingkungan yang menghidupkan brand MeltingPop dalam 3D.</span>
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- =============================== -->
+            <!-- SECTION 03: MY ROLE -->
+            <!-- =============================== -->
+            <section class="mb-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
+                    <div class="lg:col-span-4 reveal-text">
+                        <span class="font-mono text-sm font-bold text-accent block mb-2">03</span>
+                        <h2 class="font-display font-bold text-3xl md:text-4xl uppercase tracking-tight">
+                            <span class="lang-en">My Role:<br>Scripter</span>
+                            <span class="lang-id">Peran Saya:<br>Scripter</span>
+                        </h2>
+                    </div>
+                    <div class="lg:col-span-8 reveal-text">
+                        <p class="text-lg leading-relaxed text-ink/90 mb-6">
+                            <span class="lang-en">In a team of three, my primary responsibility was the <strong>Lua
+                                    scripting</strong>
+                                — making everything interactive. While my teammates handled 3D modeling and
+                                environmental design, I focused on bringing those static environments to life
+                                through code.</span>
+                            <span class="lang-id">Dalam tim beranggotakan tiga orang, tanggung jawab utama saya adalah
+                                <strong>scripting Lua</strong>
+                                — membuat semuanya interaktif. Sementara rekan tim saya menangani pemodelan 3D dan
+                                desain lingkungan, saya fokus menghidupkan lingkungan statis tersebut
+                                melalui kode.</span>
+                        </p>
+
+                        <div class="space-y-4 mt-8">
+                            <h3 class="font-display font-bold text-lg uppercase"><span class="lang-en">What I
+                                    Scripted:</span><span class="lang-id">Apa yang Saya Script:</span></h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="border-l-4 border-ink pl-4 py-2">
+                                    <span class="font-bold text-sm"><span class="lang-en">Music System Logic</span><span
+                                            class="lang-id">Logika Sistem Musik</span></span>
+                                    <p class="text-xs text-muted mt-1"><span class="lang-en">Audio playback, track
+                                            switching, volume controls</span><span class="lang-id">Pemutaran audio,
+                                            pergantian lagu, kontrol volume</span>
+                                    </p>
+                                </div>
+                                <div class="border-l-4 border-ink pl-4 py-2">
+                                    <span class="font-bold text-sm"><span class="lang-en">Dance Animations</span><span
+                                            class="lang-id">Animasi Dansa</span></span>
+                                    <p class="text-xs text-muted mt-1"><span class="lang-en">Trigger systems, animation
+                                            handling, sync</span><span class="lang-id">Sistem trigger, penanganan
+                                            animasi, sinkronisasi</span></p>
+                                </div>
+                                <div class="border-l-4 border-ink pl-4 py-2">
+                                    <span class="font-bold text-sm"><span class="lang-en">Interactive
+                                            Objects</span><span class="lang-id">Objek Interaktif</span></span>
+                                    <p class="text-xs text-muted mt-1"><span class="lang-en">Proximity prompts,
+                                            clickable elements, triggers</span><span class="lang-id">Proximity prompt,
+                                            elemen yang bisa diklik, trigger</span>
+                                    </p>
+                                </div>
+                                <div class="border-l-4 border-ink pl-4 py-2">
+                                    <span class="font-bold text-sm"><span class="lang-en">Photobooth System</span><span
+                                            class="lang-id">Sistem Photobooth</span></span>
+                                    <p class="text-xs text-muted mt-1"><span class="lang-en">Camera positioning,
+                                            backdrop logic, pose triggers</span><span class="lang-id">Posisi kamera,
+                                            logika latar, trigger pose</span>
+                                    </p>
+                                </div>
+                                <div class="border-l-4 border-ink pl-4 py-2">
+                                    <span class="font-bold text-sm"><span class="lang-en">Environment
+                                            Triggers</span><span class="lang-id">Trigger Lingkungan</span></span>
+                                    <p class="text-xs text-muted mt-1"><span class="lang-en">Doors, teleports, lighting
+                                            changes, area effects</span><span class="lang-id">Pintu, teleport, perubahan
+                                            pencahayaan, efek area</span>
+                                    </p>
+                                </div>
+                                <div class="border-l-4 border-ink pl-4 py-2">
+                                    <span class="font-bold text-sm"><span class="lang-en">UI Elements</span><span
+                                            class="lang-id">Elemen UI</span></span>
+                                    <p class="text-xs text-muted mt-1"><span class="lang-en">In-game menus, tooltips,
+                                            player feedback</span><span class="lang-id">Menu dalam game, tooltip, umpan
+                                            balik pemain</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================== -->
+            <!-- SECTION 04: PROTOTYPES -->
+            <!-- =============================== -->
+            <section class="mb-16">
+                <div class="flex items-baseline space-x-4 mb-10 border-b-2 border-ink pb-4 reveal-text">
+                    <span class="font-mono text-sm font-bold text-accent">04</span>
+                    <h2 class="font-display font-bold text-3xl md:text-4xl uppercase tracking-tight">
+                        <span class="lang-en">Early Prototypes</span>
+                        <span class="lang-id">Prototipe Awal</span>
+                    </h2>
+                </div>
+
+                <p class="text-lg text-muted leading-relaxed mb-8 max-w-3xl reveal-text">
+                    <span class="lang-en">Before MeltingPop, I built two standalone prototype maps to develop my Roblox
+                        Studio
+                        and Lua scripting skills. These served as the foundation for the techniques used
+                        in the final project.</span>
+                    <span class="lang-id">Sebelum MeltingPop, saya membangun dua peta prototipe mandiri untuk
+                        mengembangkan kemampuan Roblox Studio
+                        dan scripting Lua saya. Ini menjadi fondasi untuk teknik-teknik yang digunakan
+                        dalam proyek akhir.</span>
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-0 border border-surface reveal-text">
+
+                    <!-- Office Prototype -->
+                    <div class="p-8 border-b md:border-b-0 md:border-r border-surface">
+                        <div class="flex items-baseline justify-between mb-3">
+                            <h3 class="font-display font-bold text-xl uppercase">Office Map</h3>
+                            <span class="text-xs font-mono text-muted">Prototype</span>
+                        </div>
+                        <p class="text-sm text-muted leading-relaxed mb-4">
+                            <span class="lang-en">A virtual office environment — my first real experiment with spatial
+                                design and
+                                interactive scripting. Built doors that open, elevators that move, and seats
+                                that players can actually sit on.</span>
+                            <span class="lang-id">Lingkungan kantor virtual — eksperimen nyata pertama saya dengan
+                                desain spasial dan
+                                scripting interaktif. Membuat pintu yang terbuka, elevator yang bergerak, dan kursi
+                                yang benar-benar bisa diduduki pemain.</span>
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs font-mono bg-surface px-2 py-1">Spatial Design</span>
+                            <span class="text-xs font-mono bg-surface px-2 py-1">Doors / Elevators</span>
+                            <span class="text-xs font-mono bg-surface px-2 py-1">Seat Interactions</span>
+                        </div>
+                    </div>
+
+                    <!-- Store Prototype -->
+                    <div class="p-8">
+                        <div class="flex items-baseline justify-between mb-3">
+                            <h3 class="font-display font-bold text-xl uppercase">Store Map</h3>
+                            <span class="text-xs font-mono text-muted">Prototype</span>
+                        </div>
+                        <p class="text-sm text-muted leading-relaxed mb-4">
+                            <span class="lang-en">A retail store catalog map — experimented with product display logic,
+                                browsing
+                                interactions, and the spatial layout of a commercial space. Directly informed
+                                the MeltingPop community area design.</span>
+                            <span class="lang-id">Peta katalog toko ritel — bereksperimen dengan logika tampilan produk,
+                                interaksi
+                                penjelajahan, dan tata letak spasial ruang komersial. Langsung menginformasikan
+                                desain area komunitas MeltingPop.</span>
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs font-mono bg-surface px-2 py-1">Product Displays</span>
+                            <span class="text-xs font-mono bg-surface px-2 py-1">Browse Logic</span>
+                            <span class="text-xs font-mono bg-surface px-2 py-1">Retail Layout</span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- =============================== -->
+            <!-- SECTION 05: LESSONS LEARNED -->
+            <!-- =============================== -->
+            <section class="mb-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
+                    <div class="lg:col-span-4 reveal-text">
+                        <span class="font-mono text-sm font-bold text-accent block mb-2">05</span>
+                        <h2 class="font-display font-bold text-3xl md:text-4xl uppercase tracking-tight">
+                            <span class="lang-en">Lessons Learned</span>
+                            <span class="lang-id">Pelajaran yang Dipetik</span>
+                        </h2>
+                    </div>
+                    <div class="lg:col-span-8 reveal-text">
+                        <div class="space-y-6">
+
+                            <div class="border-l-4 border-accent pl-6 py-2">
+                                <h3 class="font-display font-bold text-lg uppercase mb-2"><span class="lang-en">Working
+                                        in a Team</span><span class="lang-id">Bekerja dalam Tim</span></h3>
+                                <p class="text-sm text-muted leading-relaxed">
+                                    <span class="lang-en">This was my first real team project. Learning to coordinate
+                                        with builders
+                                        and designers, communicate about naming conventions, and ensure scripts
+                                        don't break someone else's work taught me more about collaboration than
+                                        any tutorial could.</span>
+                                    <span class="lang-id">Ini adalah proyek tim nyata pertama saya. Belajar
+                                        berkoordinasi dengan builder
+                                        dan desainer, berkomunikasi tentang konvensi penamaan, dan memastikan script
+                                        tidak merusak pekerjaan orang lain mengajarkan saya lebih banyak tentang
+                                        kolaborasi
+                                        daripada tutorial mana pun.</span>
+                                </p>
+                            </div>
+
+                            <div class="border-l-4 border-ink pl-6 py-2">
+                                <h3 class="font-display font-bold text-lg uppercase mb-2"><span class="lang-en">Client
+                                        Expectations</span><span class="lang-id">Ekspektasi Klien</span></h3>
+                                <p class="text-sm text-muted leading-relaxed">
+                                    <span class="lang-en">Building for a client (Infipop) meant meeting external
+                                        standards and deadlines.
+                                        The project had to represent their brand identity accurately — not just
+                                        function,
+                                        but feel right.</span>
+                                    <span class="lang-id">Membangun untuk klien (Infipop) berarti memenuhi standar dan
+                                        tenggat waktu eksternal.
+                                        Proyek harus merepresentasikan identitas brand mereka dengan akurat — bukan
+                                        hanya berfungsi,
+                                        tapi juga terasa benar.</span>
+                                </p>
+                            </div>
+
+                            <div class="border-l-4 border-ink pl-6 py-2">
+                                <h3 class="font-display font-bold text-lg uppercase mb-2"><span
+                                        class="lang-en">Prototypes Matter</span><span class="lang-id">Prototipe Itu
+                                        Penting</span></h3>
+                                <p class="text-sm text-muted leading-relaxed">
+                                    <span class="lang-en">The Office and Store prototypes weren't wasted time — they
+                                        were essential
+                                        practice. The scripting patterns I developed in those maps directly
+                                        accelerated my work on MeltingPop.</span>
+                                    <span class="lang-id">Prototipe Office dan Store bukan waktu yang terbuang — itu
+                                        adalah latihan
+                                        penting. Pola scripting yang saya kembangkan di peta-peta tersebut secara
+                                        langsung
+                                        mempercepat pekerjaan saya di MeltingPop.</span>
+                                </p>
+                            </div>
+
+                            <div class="border-l-4 border-ink pl-6 py-2">
+                                <h3 class="font-display font-bold text-lg uppercase mb-2"><span
+                                        class="lang-en">Scripting = Systems
+                                        Thinking</span><span class="lang-id">Scripting = Pemikiran
+                                        Sistem</span></h3>
+                                <p class="text-sm text-muted leading-relaxed">
+                                    <span class="lang-en">Lua scripting in Roblox isn't just about making things
+                                        clickable —
+                                        it's about designing systems. Music queues, animation states, proximity
+                                        detection — each feature is a small state machine.</span>
+                                    <span class="lang-id">Scripting Lua di Roblox bukan hanya tentang membuat sesuatu
+                                        bisa diklik —
+                                        ini tentang mendesain sistem. Antrian musik, state animasi, deteksi
+                                        jarak — setiap fitur adalah state machine kecil.</span>
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================== -->
+            <!-- PLAY LINK -->
+            <!-- =============================== -->
+            <section class="mb-12 reveal-text">
+                <div class="bg-ink text-white p-8 md:p-12">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                        <div>
+                            <span class="text-xs font-mono text-surprise uppercase tracking-widest block mb-3"><span
+                                    class="lang-en">Published</span><span class="lang-id">Dipublikasikan</span></span>
+                            <h3 class="font-display font-bold text-3xl md:text-4xl uppercase leading-tight">
+                                <span class="lang-en">Play MeltingPop on Roblox</span>
+                                <span class="lang-id">Mainkan MeltingPop di Roblox</span>
+                            </h3>
+                            <p class="text-white/60 mt-2">
+                                <span class="lang-en">Experience the virtual community space live on the Roblox
+                                    platform.</span>
+                                <span class="lang-id">Rasakan ruang komunitas virtual secara langsung di platform
+                                    Roblox.</span>
+                            </p>
+                        </div>
+                        <a href="https://www.roblox.com/id/games/74286241234128/Meltingpop" target="_blank"
+                            class="inline-flex items-center px-8 py-4 bg-white text-ink font-display font-bold text-lg uppercase tracking-wide hover:bg-surprise transition-colors duration-200 group shrink-0">
+                            Play Now
+                            <span class="lang-en"></span><span class="lang-id"></span>
+                            <span
+                                class="ml-3 group-hover:translate-x-1 transition-transform duration-200">&nearr;</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Next Project -->
+            <div class="flex justify-between items-center border-t border-surface pt-8 reveal-text">
+                <a href="index.html" class="text-sm font-mono text-muted hover:text-ink transition-colors">
+                    &larr; <span class="lang-en">All Projects</span><span class="lang-id">Semua Proyek</span>
+                </a>
+                <a href="ecomart.html"
+                    class="inline-flex items-center text-sm font-display font-bold uppercase hover:text-accent transition-colors group">
+                    <span class="lang-en">Next: EcoMart</span><span class="lang-id">Berikutnya: EcoMart</span>
+                    <span class="ml-2 group-hover:translate-x-1 transition-transform">&rarr;</span>
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-surface py-8 mt-auto">
+        <div
+            class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center text-muted text-sm font-mono">
+            <p>&copy; 2025 Zaki.Dev</p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                <a href="https://github.com/zakiyudin" target="_blank"
+                    class="hover:text-ink transition-colors">GitHub</a>
+                <a href="https://linkedin.com/in/zakiyudin" target="_blank"
+                    class="hover:text-ink transition-colors">LinkedIn</a>
+                <a href="mailto:zakiyudin@example.com" class="hover:text-ink transition-colors">Email</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- APP SCRIPT -->
+    <script src="../assets/app.js"></script>
+    <script src="../assets/lang.js"></script>
+</body>
+
+</html>

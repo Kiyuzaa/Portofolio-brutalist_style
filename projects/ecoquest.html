@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoQuest | Project Case Study</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;700&family=IBM+Plex+Sans:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- TAILWIND CONFIG -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#F4F3EF',
+                        surface: '#E6E4DE',
+                        ink: '#111111',
+                        muted: '#6B6B6B',
+                        accent: '#C1121F',
+                        surprise: '#B7F000',
+                    },
+                    fontFamily: {
+                        display: ['"IBM Plex Sans Condensed"', 'sans-serif'],
+                        body: ['"IBM Plex Sans"', 'sans-serif'],
+                    },
+                    animation: {
+                        'reveal': 'revealUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    },
+                    keyframes: {
+                        revealUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .reveal-text {
+                @apply opacity-0 translate-y-5;
+            }
+            .reveal-active {
+                @apply opacity-100 translate-y-0 transition-all duration-700 ease-out;
+            }
+        }
+    </style>
+    <style>
+        html.en .lang-id {
+            display: none !important;
+        }
+
+        html.id .lang-en {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-paper text-ink font-body antialiased selection:bg-surprise selection:text-ink min-h-screen flex flex-col justify-between">
+
+    <!-- NAV -->
+    <nav class="fixed top-0 w-full z-50 bg-paper border-b border-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <!-- Logo -->
+                <a href="../index.html"
+                    class="font-display font-bold text-xl tracking-tight hover:text-accent transition-colors">
+                    ZAKI.DEV
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="../index.html"
+                        class="text-sm font-medium uppercase tracking-wide hover:text-accent transition-colors">Home</a>
+                    <a href="index.html" class="text-sm font-bold uppercase tracking-wide text-accent">Projects</a>
+                    <a href="../about/index.html"
+                        class="text-sm font-medium uppercase tracking-wide hover:text-accent transition-colors">About</a>
+                    <a href="../skills/index.html"
+                        class="text-sm font-medium uppercase tracking-wide hover:text-accent transition-colors">Skills</a>
+                    <a href="../contact/index.html"
+                        class="text-sm font-medium uppercase tracking-wide hover:text-accent transition-colors">Contact</a>
+                    <a href="../cv/index.html"
+                        class="px-4 py-2 border border-ink text-sm font-bold uppercase hover:bg-ink hover:text-white transition-colors">Download
+                        CV</a>
+                    <button data-lang-toggle
+                        class="px-3 py-1 border-2 border-accent text-sm font-mono font-bold text-accent hover:bg-accent hover:text-white transition-colors tracking-wider"
+                        aria-label="Switch language">ID</button>
+                </div>
+
+                <!-- Mobile: Lang Toggle + Hamburger -->
+                <div class="flex items-center space-x-3 md:hidden">
+                    <button data-lang-toggle
+                        class="px-2 py-1 border-2 border-accent text-xs font-mono font-bold text-accent hover:bg-accent hover:text-white transition-colors"
+                        aria-label="Switch language">ID</button>
+                    <button id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle navigation"
+                        class="p-2 text-ink hover:text-accent focus:outline-none border border-transparent focus:border-ink">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobileMenu"
+            class="hidden md:hidden fixed top-0 left-0 w-full h-screen bg-paper z-40 flex flex-col p-6 overflow-y-auto">
+
+            <div class="flex justify-between items-center mb-12">
+                <span class="font-display font-bold text-xl tracking-tight text-muted">MENU</span>
+                <button id="menuCloseBtn" aria-label="Close navigation"
+                    class="p-2 text-ink hover:text-accent focus:outline-none border border-transparent focus:border-ink">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="flex flex-col space-y-6">
+                <a href="index.html" class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">01</span>
+                    <span
+                        class="font-display text-4xl font-bold text-ink group-hover:text-accent group-hover:translate-x-2 transition-transform duration-200">Projects</span>
+                </a>
+                <a href="../about/index.html" class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">02</span>
+                    <span
+                        class="font-display text-4xl font-bold text-ink group-hover:text-accent group-hover:translate-x-2 transition-transform duration-200">About</span>
+                </a>
+                <a href="../skills/index.html" class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">03</span>
+                    <span
+                        class="font-display text-4xl font-bold text-ink group-hover:text-accent group-hover:translate-x-2 transition-transform duration-200">Skills</span>
+                </a>
+                <a href="../contact/index.html"
+                    class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">04</span>
+                    <span
+                        class="font-display text-4xl font-bold text-ink group-hover:text-accent group-hover:translate-x-2 transition-transform duration-200">Contact</span>
+                </a>
+                <a href="../cv/index.html" class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">05</span>
+                    <span
+                        class="font-display text-4xl font-bold text-ink group-hover:text-accent group-hover:translate-x-2 transition-transform duration-200">Download
+                        CV</span>
+                </a>
+            </nav>
+
+            <div class="mt-auto pt-12 text-sm text-muted font-mono">
+                <p>&copy; 2025 Zaki.Dev</p>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <main class="flex-grow pt-24 pb-20 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto">
+
+            <!-- Utility Nav -->
+            <div class="mb-12 reveal-text">
+                <a href="index.html"
+                    class="inline-flex items-center text-sm font-mono text-muted hover:text-ink transition-colors">
+                    &larr; Back to Projects
+                </a>
+            </div>
+
+            <!-- Project Hero -->
+            <header class="mb-12 border-b-2 border-ink pb-8 reveal-text">
+                <div class="flex items-center justify-between mb-4">
+                    <span
+                        class="inline-block px-2 py-0.5 border border-ink text-xs font-bold font-mono tracking-widest uppercase">
+                        Project 02
+                    </span>
+                    <span class="text-xs font-mono text-muted uppercase">2023</span>
+                </div>
+                <h1
+                    class="font-display font-bold text-5xl md:text-7xl text-ink uppercase tracking-tight leading-[0.9] mb-6">
+                    EcoQuest:<br>Mission Earth
+                </h1>
+                <p class="text-lg md:text-xl font-medium text-muted max-w-2xl leading-relaxed">
+                    <span class="lang-en">An educational prototype game exploring mission loops, score tracking, and
+                        basic DOM-based state
+                        interactions.</span>
+                    <span class="lang-id">Prototipe game edukatif yang mengeksplorasi loop misi, pelacakan skor, dan
+                        interaksi state berbasis DOM dasar.</span>
+                </p>
+            </header>
+
+            <!-- Meta Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16 font-mono text-sm reveal-text">
+                <div class="space-y-1">
+                    <span class="text-muted block uppercase text-xs tracking-wider"><span
+                            class="lang-en">Role</span><span class="lang-id">Peran</span></span>
+                    <span class="font-bold border-b border-surface pb-1 block"><span class="lang-en">Frontend
+                            Developer</span><span class="lang-id">Developer Frontend</span></span>
+                </div>
+                <div class="space-y-1">
+                    <span class="text-muted block uppercase text-xs tracking-wider">Stack</span>
+                    <span class="font-medium border-b border-surface pb-1 block">HTML, CSS, JavaScript</span>
+                </div>
+                <div class="space-y-1">
+                    <span class="text-muted block uppercase text-xs tracking-wider"><span
+                            class="lang-en">Status</span><span class="lang-id">Status</span></span>
+                    <div class="flex items-center border-b border-surface pb-1">
+                        <span class="w-2 h-2 rounded-full bg-accent mr-2"></span>
+                        <span class="font-bold"><span class="lang-en">Completed — Prototype</span><span
+                                class="lang-id">Selesai — Prototipe</span></span>
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <span class="text-muted block uppercase text-xs tracking-wider">Links</span>
+                    <div class="flex gap-4 border-b border-surface pb-1">
+                        <a href="#" class="hover:text-accent hover:underline decoration-1 underline-offset-4">Repository
+                            &nearr;</a>
+                        <span class="text-muted cursor-not-allowed"><span class="lang-en">Prototype Only</span><span
+                                class="lang-id">Hanya Prototipe</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Sections -->
+            <div class="space-y-12">
+
+                <!-- A. Overview -->
+                <section class="reveal-text">
+                    <h2 class="font-display font-bold text-2xl uppercase mb-3 text-ink"><span class="lang-en">Project
+                            Overview</span><span class="lang-id">Gambaran Proyek</span></h2>
+                    <p class="text-lg leading-relaxed text-ink/90">
+                        <span class="lang-en">EcoQuest is a lightweight browser game designed to teach environmental
+                            awareness. The goal was
+                            less about complex graphics and more about understanding the core game loop: presenting a
+                            challenge, accepting user input, and updating the system state (score/level)
+                            consistently.</span>
+                        <span class="lang-id">EcoQuest adalah game browser ringan yang dirancang untuk mengajarkan
+                            kesadaran lingkungan. Tujuannya
+                            bukan soal grafis yang kompleks, melainkan memahami game loop inti: menyajikan tantangan,
+                            menerima input pengguna, dan memperbarui state sistem (skor/level) secara konsisten.</span>
+                    </p>
+                </section>
+
+                <!-- B. What I Built -->
+                <section class="reveal-text">
+                    <h2 class="font-display font-bold text-2xl uppercase mb-5 text-ink"><span class="lang-en">What I
+                            Built</span><span class="lang-id">Apa yang Saya Bangun</span></h2>
+                    <ul class="space-y-3 list-disc list-inside text-lg text-ink/90 marker:text-accent">
+                        <li><strong class="text-ink"><span class="lang-en">Mission Logic:</span><span
+                                    class="lang-id">Logika Misi:</span></strong> <span class="lang-en">A sequence of
+                                timed challenges requiring
+                                player decisions.</span><span class="lang-id">Serangkaian tantangan berwaktu yang
+                                membutuhkan keputusan pemain.</span></li>
+                        <li><strong class="text-ink"><span class="lang-en">Progression System:</span><span
+                                    class="lang-id">Sistem Progresi:</span></strong> <span class="lang-en">Level
+                                unlocking mechanism based on
+                                score thresholds.</span><span class="lang-id">Mekanisme pembukaan level berdasarkan
+                                ambang batas skor.</span></li>
+                        <li><strong class="text-ink"><span class="lang-en">Feedback Loop:</span><span
+                                    class="lang-id">Loop Umpan Balik:</span></strong> <span class="lang-en">Immediate
+                                visual cues (CSS classes) for
+                                success/failure states.</span><span class="lang-id">Petunjuk visual langsung (class CSS)
+                                untuk state berhasil/gagal.</span></li>
+                    </ul>
+                </section>
+
+                <!-- Screenshot 1 -->
+                <figure class="reveal-text border border-surface bg-surface/20 p-2 md:p-4">
+                    <div
+                        class="w-full aspect-video bg-white flex items-center justify-center border border-surface text-muted font-mono text-sm uppercase">
+                        [Placeholder: Mission Selection Screen]
+                    </div>
+                    <figcaption class="mt-2 text-xs font-mono text-muted text-center">
+                        <span class="lang-en">Fig 1. The mission hub where players choose their next contract.</span>
+                        <span class="lang-id">Fig 1. Hub misi tempat pemain memilih kontrak berikutnya.</span>
+                    </figcaption>
+                </figure>
+
+                <!-- C. System Thinking -->
+                <section class="reveal-text border-l-4 border-ink pl-6 py-2 bg-surface/10">
+                    <h2 class="font-display font-bold text-2xl uppercase mb-3 text-ink"><span class="lang-en">System
+                            Thinking</span><span class="lang-id">Pemikiran Sistem</span></h2>
+                    <p class="text-lg leading-relaxed text-ink/90 mb-4">
+                        <span class="lang-en">Instead of jumping into visuals, I mapped the interaction flow first.
+                            Understanding that "Game
+                            State" is just a set of variables modified by "User Actions" simplified the development
+                            process
+                            significantly.</span>
+                        <span class="lang-id">Alih-alih langsung ke visual, saya memetakan alur interaksi terlebih
+                            dahulu. Memahami bahwa "Game
+                            State" hanyalah sekumpulan variabel yang dimodifikasi oleh "Aksi Pengguna" sangat
+                            menyederhanakan
+                            proses pengembangan.</span>
+                    </p>
+
+                    <p class="text-sm uppercase tracking-wide text-muted mb-2"><span class="lang-en">Simplified
+                            Interaction Loop</span><span class="lang-id">Loop Interaksi Sederhana</span></p>
+                    <pre
+                        class="bg-ink text-paper p-4 font-mono text-xs md:text-sm overflow-x-auto whitespace-pre border border-muted">
+Start &rarr; [Load Level Data] &rarr; [Wait for User Input] &rarr; [Evaluate Action] 
+&darr;
+[Update Score State] &larr; (Win/Loss Logic) &larr; [Trigger Feedback UI]
+&darr;
+[Check Level Complete?] &rarr; (Yes) &rarr; [Unlock Next Level]</pre>
+                </section>
+
+                <!-- Screenshot 2 -->
+                <figure class="reveal-text border border-surface bg-surface/20 p-2 md:p-4">
+                    <div
+                        class="w-full aspect-video bg-white flex items-center justify-center border border-surface text-muted font-mono text-sm uppercase">
+                        [Placeholder: Score & Feedback UI]
+                    </div>
+                    <figcaption class="mt-2 text-xs font-mono text-muted text-center">
+                        <span class="lang-en">Fig 2. Feedback UI showing score updates after a completed task.</span>
+                        <span class="lang-id">Fig 2. UI umpan balik menampilkan pembaruan skor setelah tugas
+                            selesai.</span>
+                    </figcaption>
+                </figure>
+
+                <!-- D. What I Learned -->
+                <section class="reveal-text">
+                    <h2 class="font-display font-bold text-2xl uppercase mb-3 text-ink"><span class="lang-en">What I
+                            Learned</span><span class="lang-id">Apa yang Saya Pelajari</span></h2>
+                    <p class="text-lg leading-relaxed text-ink/90">
+                        <span class="lang-en">This purely frontend project taught me that even simple games rely on
+                            strict logic. I learned
+                            that relying on the DOM to store state is fragile; a separate JavaScript state object is
+                            crucial
+                            for predictability and debugging. It was a practical lesson in separating "Data" from
+                            "View".</span>
+                        <span class="lang-id">Proyek frontend murni ini mengajarkan saya bahwa bahkan game sederhana pun
+                            bergantung pada logika yang ketat. Saya belajar
+                            bahwa mengandalkan DOM untuk menyimpan state itu rapuh; objek state JavaScript terpisah
+                            sangat penting
+                            untuk prediktabilitas dan debugging. Ini adalah pelajaran praktis dalam memisahkan "Data"
+                            dari "Tampilan".</span>
+                    </p>
+                </section>
+
+            </div>
+
+            <!-- Footer CTA -->
+            <div
+                class="mt-20 pt-12 border-t-2 border-ink flex flex-col md:flex-row justify-between items-start md:items-center gap-8 reveal-text">
+                <a href="index.html"
+                    class="font-display font-bold text-xl uppercase hover:text-accent transition-colors">
+                    &larr; <span class="lang-en">All Projects</span><span class="lang-id">Semua Proyek</span>
+                </a>
+                <a href="../contact/index.html"
+                    class="font-display font-bold text-5xl md:text-6xl text-ink hover:text-accent transition-colors">
+                    <span class="lang-en">Let's Talk</span><span class="lang-id">Mari Bicara</span> &rarr;
+                </a>
+            </div>
+            <p class="mt-12 text-center text-sm font-mono text-muted pb-8">
+                <span class="lang-en">This project represents an early step in understanding interaction-driven
+                    systems.</span>
+                <span class="lang-id">Proyek ini merupakan langkah awal dalam memahami sistem berbasis interaksi.</span>
+            </p>
+
+        </div>
+    </main>
+
+    <!-- APP SCRIPT -->
+    <script src="../assets/app.js"></script>
+    <script src="../assets/lang.js"></script>
+</body>
+
+</html>

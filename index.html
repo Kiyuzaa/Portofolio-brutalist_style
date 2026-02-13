@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zakiyudin | Junior Developer</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;700&family=IBM+Plex+Sans:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- TAILWIND CONFIG -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#F4F3EF',
+                        surface: '#E6E4DE',
+                        ink: '#111111',
+                        muted: '#6B6B6B',
+                        accent: '#C1121F',
+                        surprise: '#B7F000',
+                    },
+                    fontFamily: {
+                        display: ['"IBM Plex Sans Condensed"', 'sans-serif'],
+                        body: ['"IBM Plex Sans"', 'sans-serif'],
+                    },
+                    animation: {
+                        'reveal': 'revealUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    },
+                    keyframes: {
+                        revealUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .reveal-text {
+                @apply opacity-0 translate-y-5;
+            }
+            .reveal-active {
+                @apply opacity-100 translate-y-0 transition-all duration-700 ease-out;
+            }
+        }
+    </style>
+    <style>
+        /* Language Toggle System */
+        html.en .lang-id {
+            display: none !important;
+        }
+
+        html.id .lang-en {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-paper text-ink font-body antialiased selection:bg-surprise selection:text-ink min-h-screen flex flex-col justify-between">
+
+    <!-- NAV -->
+    <nav class="fixed top-0 w-full z-50 bg-paper border-b border-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <!-- Logo -->
+                <a href="index.html"
+                    class="font-display font-bold text-xl tracking-tight hover:text-accent transition-colors">
+                    ZAKI.DEV
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="index.html" class="text-sm font-bold uppercase tracking-wide text-accent">Home</a>
+                    <a href="projects/index.html"
+                        class="text-sm font-medium uppercase tracking-wide hover:text-accent transition-colors">Projects</a>
+                    <a href="about/index.html"
+                        class="text-sm font-medium uppercase tracking-wide hover:text-accent transition-colors">About</a>
+                    <a href="skills/index.html"
+                        class="text-sm font-medium uppercase tracking-wide hover:text-accent transition-colors">Skills</a>
+                    <a href="contact/index.html"
+                        class="text-sm font-medium uppercase tracking-wide hover:text-accent transition-colors">Contact</a>
+                    <a href="cv/index.html"
+                        class="px-4 py-2 border border-ink text-sm font-bold uppercase hover:bg-ink hover:text-white transition-colors">Download
+                        CV</a>
+                    <!-- Language Toggle -->
+                    <button data-lang-toggle
+                        class="px-3 py-1 border-2 border-accent text-sm font-mono font-bold text-accent hover:bg-accent hover:text-white transition-colors tracking-wider"
+                        aria-label="Switch to Indonesian">ID</button>
+                </div>
+
+                <!-- Mobile: Lang Toggle + Hamburger -->
+                <div class="flex items-center space-x-3 md:hidden">
+                    <button data-lang-toggle
+                        class="px-2 py-1 border-2 border-accent text-xs font-mono font-bold text-accent hover:bg-accent hover:text-white transition-colors"
+                        aria-label="Switch to Indonesian">ID</button>
+                    <button id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle navigation"
+                        class="p-2 text-ink hover:text-accent focus:outline-none border border-transparent focus:border-ink">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobileMenu"
+            class="hidden md:hidden fixed top-0 left-0 w-full h-screen bg-paper z-40 flex flex-col p-6 overflow-y-auto">
+
+            <!-- Mobile Header (Logo + Close) -->
+            <div class="flex justify-between items-center mb-12">
+                <span class="font-display font-bold text-xl tracking-tight text-muted">MENU</span>
+                <button id="menuCloseBtn" aria-label="Close navigation"
+                    class="p-2 text-ink hover:text-accent focus:outline-none border border-transparent focus:border-ink">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="flex flex-col space-y-6">
+                <a href="projects/index.html" class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">01</span>
+                    <span
+                        class="font-display text-4xl font-bold text-ink group-hover:text-accent group-hover:translate-x-2 transition-transform duration-200">Projects</span>
+                </a>
+                <a href="about/index.html" class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">02</span>
+                    <span
+                        class="font-display text-4xl font-bold text-ink group-hover:text-accent group-hover:translate-x-2 transition-transform duration-200">About</span>
+                </a>
+                <a href="skills/index.html" class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">03</span>
+                    <span
+                        class="font-display text-4xl font-bold text-ink group-hover:text-accent group-hover:translate-x-2 transition-transform duration-200">Skills</span>
+                </a>
+                <a href="contact/index.html" class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">04</span>
+                    <span
+                        class="font-display text-4xl font-bold text-ink group-hover:text-accent group-hover:translate-x-2 transition-transform duration-200">Contact</span>
+                </a>
+                <a href="cv/index.html" class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">05</span>
+                    <span
+                        class="font-display text-4xl font-bold text-ink group-hover:text-accent group-hover:translate-x-2 transition-transform duration-200">Download
+                        CV</span>
+                </a>
+            </nav>
+
+            <!-- Mobile Footer Info -->
+            <div class="mt-auto pt-12 text-sm text-muted font-mono">
+                <p>&copy; 2025 Zaki.Dev</p>
+                <p class="lang-en">System Learning // W.I.P</p>
+                <p class="lang-id">Belajar Sistem // Sedang Dikerjakan</p>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <main class="flex-grow flex items-center justify-center min-h-[90vh] pt-20 pb-12 px-4 sm:px-6">
+        <div class="relative max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+            <!-- Left: Name & Role -->
+            <div class="lg:col-span-7 2xl:col-span-full flex flex-col space-y-4 2xl:pr-[clamp(20rem,30vw,30rem)]">
+                <h1
+                    class="font-display font-bold text-6xl sm:text-7xl lg:text-8xl 2xl:text-[10rem] leading-[0.85] tracking-tight uppercase">
+                    <span class="block animate-reveal" style="animation-delay: 100ms;">Zakiyudin</span>
+                    <span class="block animate-reveal text-muted/50" style="animation-delay: 200ms;">Muhammad</span>
+                    <span class="block animate-reveal" style="animation-delay: 300ms;">Syafiq</span>
+                </h1>
+                <p class="text-xl sm:text-2xl font-body font-medium text-muted mt-4 animate-reveal"
+                    style="animation-delay: 400ms;">
+                    <span class="lang-en">Junior Software Developer <span class="text-accent">//</span> Web, Backend &
+                        Game Systems</span>
+                    <span class="lang-id">Junior Software Developer <span class="text-accent">//</span> Web, Backend &
+                        Sistem Game</span>
+                </p>
+            </div>
+
+            <!-- Right: Identity & CTAs (Editorial Quote Block) -->
+            <div class="lg:col-span-5 2xl:col-span-auto block 2xl:absolute 2xl:right-0 2xl:top-8 w-full 2xl:max-w-[24rem] z-20 2xl:bg-paper/90 2xl:backdrop-blur-sm 2xl:p-6 flex flex-col space-y-8 animate-reveal"
+                style="animation-delay: 500ms;">
+                <div class="space-y-6">
+                    <p class="text-xl sm:text-2xl font-medium leading-relaxed">
+                        <span class="lang-en">&ldquo;I'm a junior developer who cares about how systems actually work.
+                            I focus on structure, data flow, and logic—using web apps, backend development, and games as
+                            my
+                            learning ground.&rdquo;</span>
+                        <span class="lang-id">&ldquo;Saya seorang junior developer yang peduli tentang bagaimana sistem
+                            benar-benar bekerja.
+                            Saya fokus pada struktur, aliran data, dan logika—menggunakan web app, backend development,
+                            dan
+                            game sebagai tempat belajar saya.&rdquo;</span>
+                    </p>
+                    <p class="text-muted text-lg">
+                        <span class="lang-en">Building honest, purpose-driven software with strict attention to detail
+                            and zero fluff.</span>
+                        <span class="lang-id">Membangun software yang jujur dan bertujuan jelas, dengan perhatian ketat
+                            terhadap detail tanpa
+                            basa-basi.</span>
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-6 pt-4">
+                    <a href="projects/index.html"
+                        class="inline-flex items-center text-lg font-display font-bold uppercase border-b-2 border-ink pb-1 hover:text-accent hover:border-accent transition-colors group">
+                        <span class="lang-en">View Projects</span>
+                        <span class="lang-id">Lihat Proyek</span>
+                        <span class="ml-2 group-hover:translate-x-1 transition-transform">&rarr;</span>
+                    </a>
+                    <a href="cv/index.html"
+                        class="inline-flex items-center text-lg font-body text-muted hover:text-ink transition-colors">
+                        <span class="lang-en">CV</span>
+                        <span class="lang-id">CV</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-surface py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center text-muted text-sm">
+            <p>&copy; 2025 Zakiyudin M. Syafiq</p>
+            <p class="mt-2 md:mt-0"><span class="lang-en">Work in Progress // System Learning</span><span
+                    class="lang-id">Sedang Dikerjakan // Belajar Sistem</span></p>
+        </div>
+    </footer>
+
+    <script src="assets/app.js"></script>
+    <script src="assets/lang.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills | Zakiyudin</title>
+    <meta name="description"
+        content="Technical skills and tools used by Zakiyudin — Laravel, JavaScript, MySQL, Roblox Studio, and more.">
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;700&family=IBM+Plex+Sans:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- TAILWIND CONFIG -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#F4F3EF',
+                        surface: '#E6E4DE',
+                        ink: '#111111',
+                        muted: '#6B6B6B',
+                        accent: '#C1121F',
+                        surprise: '#B7F000',
+                    },
+                    fontFamily: {
+                        display: ['"IBM Plex Sans Condensed"', 'sans-serif'],
+                        body: ['"IBM Plex Sans"', 'sans-serif'],
+                    },
+                    animation: {
+                        'reveal': 'revealUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'bar-fill': 'barFill 1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    },
+                    keyframes: {
+                        revealUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        barFill: {
+                            '0%': { width: '0%' },
+                            '100%': { width: 'var(--bar-width)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .reveal-text {
+                @apply opacity-0 translate-y-5;
+            }
+            .reveal-active {
+                @apply opacity-100 translate-y-0 transition-all duration-700 ease-out;
+            }
+        }
+
+        .skill-bar-track {
+            @apply w-full h-2 bg-surface relative overflow-hidden;
+        }
+        .skill-bar-fill {
+            @apply absolute top-0 left-0 h-full bg-ink;
+            width: 0%;
+            transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-active .skill-bar-fill {
+            width: var(--bar-width);
+        }
+
+        .skill-card {
+            @apply border border-surface p-6 hover:border-ink transition-colors duration-300;
+        }
+        .skill-card:hover .skill-bar-fill {
+            @apply bg-accent;
+        }
+        .skill-card:hover .skill-icon {
+            @apply text-accent;
+        }
+    </style>
+    <style>
+        html.en .lang-id {
+            display: none !important;
+        }
+
+        html.id .lang-en {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-paper text-ink font-body antialiased selection:bg-surprise selection:text-ink min-h-screen flex flex-col justify-between">
+
+    <!-- NAV -->
+    <nav class="fixed top-0 w-full z-50 bg-paper border-b border-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <!-- Logo -->
+                <a href="../index.html"
+                    class="font-display font-bold text-xl tracking-tight hover:text-accent transition-colors">
+                    ZAKI.DEV
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="../index.html"
+                        class="text-sm font-medium uppercase tracking-wide hover:text-accent transition-colors">Home</a>
+                    <a href="../projects/index.html"
+                        class="text-sm font-medium uppercase tracking-wide hover:text-accent transition-colors">Projects</a>
+                    <a href="../about/index.html"
+                        class="text-sm font-medium uppercase tracking-wide hover:text-accent transition-colors">About</a>
+                    <a href="index.html" class="text-sm font-bold uppercase tracking-wide text-accent">Skills</a>
+                    <a href="../contact/index.html"
+                        class="text-sm font-medium uppercase tracking-wide hover:text-accent transition-colors">Contact</a>
+                    <a href="../cv/index.html"
+                        class="px-4 py-2 border border-ink text-sm font-bold uppercase hover:bg-ink hover:text-white transition-colors">Download
+                        CV</a>
+                    <button data-lang-toggle
+                        class="px-3 py-1 border-2 border-accent text-sm font-mono font-bold text-accent hover:bg-accent hover:text-white transition-colors tracking-wider"
+                        aria-label="Switch language">ID</button>
+                </div>
+
+                <!-- Mobile: Lang Toggle + Hamburger -->
+                <div class="flex items-center space-x-3 md:hidden">
+                    <button data-lang-toggle
+                        class="px-2 py-1 border-2 border-accent text-xs font-mono font-bold text-accent hover:bg-accent hover:text-white transition-colors"
+                        aria-label="Switch language">ID</button>
+                    <button id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle navigation"
+                        class="p-2 text-ink hover:text-accent focus:outline-none border border-transparent focus:border-ink">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobileMenu"
+            class="hidden md:hidden fixed top-0 left-0 w-full h-screen bg-paper z-40 flex flex-col p-6 overflow-y-auto">
+
+            <div class="flex justify-between items-center mb-12">
+                <span class="font-display font-bold text-xl tracking-tight text-muted">MENU</span>
+                <button id="menuCloseBtn" aria-label="Close navigation"
+                    class="p-2 text-ink hover:text-accent focus:outline-none border border-transparent focus:border-ink">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="flex flex-col space-y-6">
+                <a href="../projects/index.html"
+                    class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">01</span>
+                    <span
+                        class="font-display text-4xl font-bold text-ink group-hover:text-accent group-hover:translate-x-2 transition-transform duration-200">Projects</span>
+                </a>
+                <a href="../about/index.html" class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">02</span>
+                    <span
+                        class="font-display text-4xl font-bold text-ink group-hover:text-accent group-hover:translate-x-2 transition-transform duration-200">About</span>
+                </a>
+                <a href="index.html" class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">03</span>
+                    <span
+                        class="font-display text-4xl font-bold text-accent group-hover:translate-x-2 transition-transform duration-200">Skills</span>
+                </a>
+                <a href="../contact/index.html"
+                    class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">04</span>
+                    <span
+                        class="font-display text-4xl font-bold text-ink group-hover:text-accent group-hover:translate-x-2 transition-transform duration-200">Contact</span>
+                </a>
+                <a href="../cv/index.html" class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">05</span>
+                    <span
+                        class="font-display text-4xl font-bold text-ink group-hover:text-accent group-hover:translate-x-2 transition-transform duration-200">Download
+                        CV</span>
+                </a>
+            </nav>
+
+            <div class="mt-auto pt-12 text-sm text-muted font-mono">
+                <p>&copy; 2025 Zaki.Dev</p>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <main class="flex-grow pt-24 pb-20 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto">
+
+            <!-- Header -->
+            <header class="mb-20 reveal-text">
+                <div class="flex items-baseline space-x-4 mb-2">
+                    <h1
+                        class="font-display font-bold text-6xl md:text-8xl uppercase tracking-tight leading-none text-ink">
+                        <span class="lang-en">Technical<br class="sm:hidden"> Skills</span>
+                        <span class="lang-id">Kemampuan<br class="sm:hidden"> Teknis</span>
+                    </h1>
+                    <span class="hidden sm:inline-block font-mono text-sm text-accent"><span class="lang-en">(Honest
+                            Assessment)</span><span class="lang-id">(Penilaian Jujur)</span></span>
+                </div>
+                <p class="text-xl md:text-2xl text-muted max-w-2xl mt-6 border-l-2 border-accent pl-6">
+                    <span class="lang-en">What I've used, what I understand, and what I'm still learning.
+                        No inflated expertise—just real, project-tested capabilities.</span>
+                    <span class="lang-id">Apa yang sudah saya gunakan, apa yang saya pahami, dan apa yang masih saya
+                        pelajari.
+                        Tidak ada keahlian yang dibesar-besarkan—hanya kemampuan nyata yang teruji dalam proyek.</span>
+                </p>
+            </header>
+
+            <!-- =============================== -->
+            <!-- SECTION 01: LANGUAGES -->
+            <!-- =============================== -->
+            <section class="mb-20">
+                <div class="flex items-baseline space-x-4 mb-10 border-b-2 border-ink pb-4 reveal-text">
+                    <span class="font-mono text-sm font-bold text-accent">01</span>
+                    <h2 class="font-display font-bold text-3xl md:text-4xl uppercase tracking-tight">
+                        <span class="lang-en">Languages</span>
+                        <span class="lang-id">Bahasa Pemrograman</span>
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 border-l border-t border-surface">
+
+                    <!-- PHP -->
+                    <div class="skill-card reveal-text border-r border-b">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <h3 class="font-display font-bold text-xl uppercase">PHP</h3>
+                                <span class="text-xs font-mono text-muted uppercase tracking-wider">Backend</span>
+                            </div>
+                            <span
+                                class="skill-icon font-mono text-sm font-bold text-muted transition-colors duration-300">&lt;/&gt;</span>
+                        </div>
+                        <p class="text-sm text-muted leading-relaxed mb-4">
+                            <span class="lang-en">Used primarily through Laravel. Understanding of OOP fundamentals,
+                                routing, and MVC
+                                architecture.</span>
+                            <span class="lang-id">Digunakan terutama melalui Laravel. Pemahaman dasar OOP, routing, dan
+                                arsitektur MVC.</span>
+                        </p>
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-mono text-muted uppercase">Proficiency</span>
+                            <span class="text-xs font-mono font-bold">Comfortable</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" style="--bar-width: 65%"></div>
+                        </div>
+                    </div>
+
+                    <!-- JavaScript -->
+                    <div class="skill-card reveal-text border-r border-b">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <h3 class="font-display font-bold text-xl uppercase">JavaScript</h3>
+                                <span class="text-xs font-mono text-muted uppercase tracking-wider">Frontend /
+                                    Logic</span>
+                            </div>
+                            <span
+                                class="skill-icon font-mono text-sm font-bold text-muted transition-colors duration-300">JS</span>
+                        </div>
+                        <p class="text-sm text-muted leading-relaxed mb-4">
+                            <span class="lang-en">DOM manipulation, event-driven logic, state management, and
+                                interactive UI development.
+                                Built game loops and dynamic page components.</span>
+                            <span class="lang-id">Manipulasi DOM, logika event-driven, manajemen state, dan pengembangan
+                                UI interaktif.
+                                Membuat game loop dan komponen halaman dinamis.</span>
+                        </p>
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-mono text-muted uppercase">Proficiency</span>
+                            <span class="text-xs font-mono font-bold">Comfortable</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" style="--bar-width: 60%"></div>
+                        </div>
+                    </div>
+
+                    <!-- HTML -->
+                    <div class="skill-card reveal-text border-r border-b">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <h3 class="font-display font-bold text-xl uppercase">HTML</h3>
+                                <span class="text-xs font-mono text-muted uppercase tracking-wider">Structure</span>
+                            </div>
+                            <span
+                                class="skill-icon font-mono text-sm font-bold text-muted transition-colors duration-300">&lt;H&gt;</span>
+                        </div>
+                        <p class="text-sm text-muted leading-relaxed mb-4">
+                            <span class="lang-en">Semantic markup, accessibility-first structure, proper heading
+                                hierarchy, and form architecture.</span>
+                            <span class="lang-id">Markup semantik, struktur yang mengutamakan aksesibilitas, hierarki
+                                heading yang tepat,
+                                dan arsitektur form.</span>
+                        </p>
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-mono text-muted uppercase">Proficiency</span>
+                            <span class="text-xs font-mono font-bold">Strong</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" style="--bar-width: 80%"></div>
+                        </div>
+                    </div>
+
+                    <!-- CSS -->
+                    <div class="skill-card reveal-text border-r border-b">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <h3 class="font-display font-bold text-xl uppercase">CSS</h3>
+                                <span class="text-xs font-mono text-muted uppercase tracking-wider">Styling</span>
+                            </div>
+                            <span
+                                class="skill-icon font-mono text-sm font-bold text-muted transition-colors duration-300">{&nbsp;}</span>
+                        </div>
+                        <p class="text-sm text-muted leading-relaxed mb-4">
+                            <span class="lang-en">Responsive layouts, flexbox/grid, animations, and transitions.
+                                Utility-first approach via Tailwind CSS framework.</span>
+                            <span class="lang-id">Layout responsif, flexbox/grid, animasi, dan transisi.
+                                Pendekatan utility-first melalui framework Tailwind CSS.</span>
+                        </p>
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-mono text-muted uppercase">Proficiency</span>
+                            <span class="text-xs font-mono font-bold">Comfortable</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" style="--bar-width: 70%"></div>
+                        </div>
+                    </div>
+
+                    <!-- SQL -->
+                    <div class="skill-card reveal-text border-r border-b">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <h3 class="font-display font-bold text-xl uppercase">SQL</h3>
+                                <span class="text-xs font-mono text-muted uppercase tracking-wider">Database</span>
+                            </div>
+                            <span
+                                class="skill-icon font-mono text-sm font-bold text-muted transition-colors duration-300">DB</span>
+                        </div>
+                        <p class="text-sm text-muted leading-relaxed mb-4">
+                            <span class="lang-en">Schema design, relational queries, and data integrity through MySQL.
+                                Used with Eloquent ORM in Laravel projects.</span>
+                            <span class="lang-id">Desain skema, query relasional, dan integritas data melalui MySQL.
+                                Digunakan dengan Eloquent ORM di proyek Laravel.</span>
+                        </p>
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-mono text-muted uppercase">Proficiency</span>
+                            <span class="text-xs font-mono font-bold">Functional</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" style="--bar-width: 50%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Lua -->
+                    <div class="skill-card reveal-text border-r border-b">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <h3 class="font-display font-bold text-xl uppercase">Lua</h3>
+                                <span class="text-xs font-mono text-muted uppercase tracking-wider">Game
+                                    Scripting</span>
+                            </div>
+                            <span
+                                class="skill-icon font-mono text-sm font-bold text-muted transition-colors duration-300">🌙</span>
+                        </div>
+                        <p class="text-sm text-muted leading-relaxed mb-4">
+                            <span class="lang-en">Scripting for Roblox Studio — handling interactions, triggers,
+                                proximity prompts, and basic game mechanics.</span>
+                            <span class="lang-id">Scripting untuk Roblox Studio — menangani interaksi, trigger,
+                                proximity prompt, dan mekanik game dasar.</span>
+                        </p>
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-mono text-muted uppercase">Proficiency</span>
+                            <span class="text-xs font-mono font-bold">Functional</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" style="--bar-width: 45%"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- =============================== -->
+            <!-- SECTION 02: FRAMEWORKS & TOOLS -->
+            <!-- =============================== -->
+            <section class="mb-20">
+                <div class="flex items-baseline space-x-4 mb-10 border-b-2 border-ink pb-4 reveal-text">
+                    <span class="font-mono text-sm font-bold text-accent">02</span>
+                    <h2 class="font-display font-bold text-3xl md:text-4xl uppercase tracking-tight">
+                        <span class="lang-en">Frameworks & Tools</span>
+                        <span class="lang-id">Framework & Alat</span>
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-0 border-l border-t border-surface">
+
+                    <!-- Laravel -->
+                    <div class="skill-card reveal-text border-r border-b">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="font-display font-bold text-xl uppercase">Laravel</h3>
+                            <span
+                                class="px-2 py-0.5 border border-accent text-xs font-bold font-mono text-accent uppercase">Primary</span>
+                        </div>
+                        <p class="text-sm text-muted leading-relaxed mb-4">
+                            <span class="lang-en">My primary backend framework. Used for EcoMart — implementing MVC
+                                structure, Eloquent ORM,
+                                middleware, authentication, and Blade templating.</span>
+                            <span class="lang-id">Framework backend utama saya. Digunakan untuk EcoMart —
+                                mengimplementasikan struktur MVC, Eloquent ORM,
+                                middleware, autentikasi, dan Blade templating.</span>
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs font-mono bg-surface px-2 py-1">Routing</span>
+                            <span class="text-xs font-mono bg-surface px-2 py-1">Middleware</span>
+                            <span class="text-xs font-mono bg-surface px-2 py-1">Eloquent</span>
+                            <span class="text-xs font-mono bg-surface px-2 py-1">Blade</span>
+                            <span class="text-xs font-mono bg-surface px-2 py-1">RBAC</span>
+                        </div>
+                    </div>
+
+                    <!-- Tailwind CSS -->
+                    <div class="skill-card reveal-text border-r border-b">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="font-display font-bold text-xl uppercase">Tailwind CSS</h3>
+                            <span
+                                class="px-2 py-0.5 border border-ink text-xs font-bold font-mono uppercase">Frequent</span>
+                        </div>
+                        <p class="text-sm text-muted leading-relaxed mb-4">
+                            <span class="lang-en">Utility-first CSS framework for rapid UI development. Used across all
+                                web projects
+                                for responsive, consistent layouts and this portfolio itself.</span>
+                            <span class="lang-id">Framework CSS utility-first untuk pengembangan UI yang cepat.
+                                Digunakan di semua proyek web
+                                untuk layout yang responsif dan konsisten, termasuk portofolio ini.</span>
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs font-mono bg-surface px-2 py-1">Responsive</span>
+                            <span class="text-xs font-mono bg-surface px-2 py-1">Custom Config</span>
+                            <span class="text-xs font-mono bg-surface px-2 py-1">Components</span>
+                        </div>
+                    </div>
+
+                    <!-- MySQL -->
+                    <div class="skill-card reveal-text border-r border-b">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="font-display font-bold text-xl uppercase">MySQL</h3>
+                            <span
+                                class="px-2 py-0.5 border border-ink text-xs font-bold font-mono uppercase">Database</span>
+                        </div>
+                        <p class="text-sm text-muted leading-relaxed mb-4">
+                            <span class="lang-en">Relational database management. Schema design, migrations, foreign
+                                keys,
+                                and referential integrity for transaction-heavy applications.</span>
+                            <span class="lang-id">Manajemen database relasional. Desain skema, migrasi, foreign key,
+                                dan integritas referensial untuk aplikasi dengan transaksi berat.</span>
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs font-mono bg-surface px-2 py-1">Schema Design</span>
+                            <span class="text-xs font-mono bg-surface px-2 py-1">Migrations</span>
+                            <span class="text-xs font-mono bg-surface px-2 py-1">Relations</span>
+                        </div>
+                    </div>
+
+                    <!-- Roblox Studio -->
+                    <div class="skill-card reveal-text border-r border-b">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="font-display font-bold text-xl uppercase">Roblox Studio</h3>
+                            <span class="px-2 py-0.5 border border-ink text-xs font-bold font-mono uppercase">Game
+                                Dev</span>
+                        </div>
+                        <p class="text-sm text-muted leading-relaxed mb-4">
+                            <span class="lang-en">3D environment building, Lua scripting for interactive objects,
+                                spatial design, lighting systems, and basic game economy logic.</span>
+                            <span class="lang-id">Pembangunan lingkungan 3D, scripting Lua untuk objek interaktif,
+                                desain spasial, sistem pencahayaan, dan logika ekonomi game dasar.</span>
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs font-mono bg-surface px-2 py-1">3D Building</span>
+                            <span class="text-xs font-mono bg-surface px-2 py-1">Lua Scripts</span>
+                            <span class="text-xs font-mono bg-surface px-2 py-1">Interactions</span>
+                        </div>
+                    </div>
+
+                    <!-- Git -->
+                    <div class="skill-card reveal-text border-r border-b">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="font-display font-bold text-xl uppercase">Git & GitHub</h3>
+                            <span
+                                class="px-2 py-0.5 border border-ink text-xs font-bold font-mono uppercase">Workflow</span>
+                        </div>
+                        <p class="text-sm text-muted leading-relaxed mb-4">
+                            <span class="lang-en">Version control fundamentals. Commit hygiene, branching,
+                                and using GitHub for project collaboration and portfolio hosting.</span>
+                            <span class="lang-id">Dasar-dasar version control. Kebersihan commit, branching,
+                                dan menggunakan GitHub untuk kolaborasi proyek dan hosting portofolio.</span>
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs font-mono bg-surface px-2 py-1">Commits</span>
+                            <span class="text-xs font-mono bg-surface px-2 py-1">Branching</span>
+                            <span class="text-xs font-mono bg-surface px-2 py-1">GitHub</span>
+                        </div>
+                    </div>
+
+                    <!-- VS Code / Dev Tools -->
+                    <div class="skill-card reveal-text border-r border-b">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="font-display font-bold text-xl uppercase">Dev Environment</h3>
+                            <span
+                                class="px-2 py-0.5 border border-ink text-xs font-bold font-mono uppercase">Tools</span>
+                        </div>
+                        <p class="text-sm text-muted leading-relaxed mb-4">
+                            <span class="lang-en">VS Code, Laragon/XAMPP for local servers, browser DevTools
+                                for debugging, and terminal-based workflows.</span>
+                            <span class="lang-id">VS Code, Laragon/XAMPP untuk server lokal, browser DevTools
+                                untuk debugging, dan alur kerja berbasis terminal.</span>
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs font-mono bg-surface px-2 py-1">VS Code</span>
+                            <span class="text-xs font-mono bg-surface px-2 py-1">Laragon</span>
+                            <span class="text-xs font-mono bg-surface px-2 py-1">DevTools</span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- =============================== -->
+            <!-- SECTION 03: CONCEPTS & PATTERNS -->
+            <!-- =============================== -->
+            <section class="mb-20">
+                <div class="flex items-baseline space-x-4 mb-10 border-b-2 border-ink pb-4 reveal-text">
+                    <span class="font-mono text-sm font-bold text-accent">03</span>
+                    <h2 class="font-display font-bold text-3xl md:text-4xl uppercase tracking-tight">
+                        <span class="lang-en">Concepts & Patterns</span>
+                        <span class="lang-id">Konsep & Pola</span>
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal-text">
+
+                    <div class="border-l-4 border-ink pl-6 py-4 hover:border-accent transition-colors duration-300">
+                        <h3 class="font-display font-bold text-lg uppercase mb-2">MVC Architecture</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            <span class="lang-en">Understanding model-view-controller separation of concerns through
+                                Laravel development.</span>
+                            <span class="lang-id">Memahami pemisahan tanggung jawab model-view-controller melalui
+                                pengembangan Laravel.</span>
+                        </p>
+                    </div>
+
+                    <div class="border-l-4 border-ink pl-6 py-4 hover:border-accent transition-colors duration-300">
+                        <h3 class="font-display font-bold text-lg uppercase mb-2">Role-Based Access</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            <span class="lang-en">Implementing RBAC with middleware guards for Admin vs Customer route
+                                protection.</span>
+                            <span class="lang-id">Mengimplementasikan RBAC dengan middleware guards untuk perlindungan
+                                rute Admin vs Pelanggan.</span>
+                        </p>
+                    </div>
+
+                    <div class="border-l-4 border-ink pl-6 py-4 hover:border-accent transition-colors duration-300">
+                        <h3 class="font-display font-bold text-lg uppercase mb-2">State Management</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            <span class="lang-en">Managing application state in both frontend (JS objects) and backend
+                                (sessions, DB).</span>
+                            <span class="lang-id">Mengelola state aplikasi di frontend (objek JS) dan backend (sessions,
+                                DB).</span>
+                        </p>
+                    </div>
+
+                    <div class="border-l-4 border-ink pl-6 py-4 hover:border-accent transition-colors duration-300">
+                        <h3 class="font-display font-bold text-lg uppercase mb-2">Data Flow Design</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            <span class="lang-en">Mapping how data moves through a system before writing
+                                code—schema-first thinking.</span>
+                            <span class="lang-id">Memetakan bagaimana data bergerak dalam sistem sebelum menulis
+                                kode—schema-first thinking.</span>
+                        </p>
+                    </div>
+
+                    <div class="border-l-4 border-ink pl-6 py-4 hover:border-accent transition-colors duration-300">
+                        <h3 class="font-display font-bold text-lg uppercase mb-2">Responsive Design</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            <span class="lang-en">Mobile-first layout strategy with progressive enhancement for larger
+                                screens.</span>
+                            <span class="lang-id">Strategi layout mobile-first dengan progressive enhancement untuk
+                                layar yang lebih besar.</span>
+                        </p>
+                    </div>
+
+                    <div class="border-l-4 border-ink pl-6 py-4 hover:border-accent transition-colors duration-300">
+                        <h3 class="font-display font-bold text-lg uppercase mb-2">Game Loop Logic</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            <span class="lang-en">Understanding the cycle of input → evaluation → state update →
+                                feedback in interactive
+                                systems.</span>
+                            <span class="lang-id">Memahami siklus input → evaluasi → pembaruan state → umpan balik dalam
+                                sistem
+                                interaktif.</span>
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- =============================== -->
+            <!-- SECTION 04: CURRENTLY LEARNING -->
+            <!-- =============================== -->
+            <section class="mb-20">
+                <div class="flex items-baseline space-x-4 mb-10 border-b-2 border-ink pb-4 reveal-text">
+                    <span class="font-mono text-sm font-bold text-accent">04</span>
+                    <h2 class="font-display font-bold text-3xl md:text-4xl uppercase tracking-tight">
+                        <span class="lang-en">Currently Learning</span>
+                        <span class="lang-id">Sedang Dipelajari</span>
+                    </h2>
+                </div>
+
+                <div class="reveal-text">
+                    <p class="text-xl text-muted mb-10 max-w-2xl">
+                        <span class="lang-en">Every project reveals gaps. These are the areas I'm actively investing
+                            time in.</span>
+                        <span class="lang-id">Setiap proyek mengungkap kekurangan. Ini adalah area yang sedang saya
+                            investasikan waktu.</span>
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-0 border border-ink">
+
+                        <div
+                            class="p-8 border-b md:border-r border-ink group hover:bg-ink transition-colors duration-500">
+                            <div class="flex items-center space-x-3 mb-4">
+                                <span class="w-3 h-3 rounded-full bg-surprise animate-pulse"></span>
+                                <h3
+                                    class="font-display font-bold text-xl uppercase group-hover:text-white transition-colors duration-500">
+                                    RESTful API Design</h3>
+                            </div>
+                            <p
+                                class="text-sm text-muted leading-relaxed group-hover:text-white/70 transition-colors duration-500">
+                                <span class="lang-en">Learning to transform monolithic applications into API-driven
+                                    architectures.
+                                    Understanding endpoints, HTTP methods, and response formatting.</span>
+                                <span class="lang-id">Belajar mengubah aplikasi monolitik menjadi arsitektur berbasis
+                                    API.
+                                    Memahami endpoint, metode HTTP, dan format respons.</span>
+                            </p>
+                        </div>
+
+                        <div class="p-8 border-b border-ink group hover:bg-ink transition-colors duration-500">
+                            <div class="flex items-center space-x-3 mb-4">
+                                <span class="w-3 h-3 rounded-full bg-surprise animate-pulse"></span>
+                                <h3
+                                    class="font-display font-bold text-xl uppercase group-hover:text-white transition-colors duration-500">
+                                    Deployment & DevOps</h3>
+                            </div>
+                            <p
+                                class="text-sm text-muted leading-relaxed group-hover:text-white/70 transition-colors duration-500">
+                                <span class="lang-en">Learning server configuration, VPS setup, and CI/CD pipelines
+                                    to move projects from local development to production.</span>
+                                <span class="lang-id">Belajar konfigurasi server, setup VPS, dan pipeline CI/CD
+                                    untuk memindahkan proyek dari pengembangan lokal ke produksi.</span>
+                            </p>
+                        </div>
+
+                        <div class="p-8 md:border-r border-ink group hover:bg-ink transition-colors duration-500">
+                            <div class="flex items-center space-x-3 mb-4">
+                                <span class="w-3 h-3 rounded-full bg-surprise animate-pulse"></span>
+                                <h3
+                                    class="font-display font-bold text-xl uppercase group-hover:text-white transition-colors duration-500">
+                                    Testing & QA</h3>
+                            </div>
+                            <p
+                                class="text-sm text-muted leading-relaxed group-hover:text-white/70 transition-colors duration-500">
+                                <span class="lang-en">Exploring unit testing and integration testing to build more
+                                    reliable and maintainable codebases.</span>
+                                <span class="lang-id">Menjelajahi unit testing dan integration testing untuk membangun
+                                    codebase yang lebih andal dan mudah dipelihara.</span>
+                            </p>
+                        </div>
+
+                        <div class="p-8 group hover:bg-ink transition-colors duration-500">
+                            <div class="flex items-center space-x-3 mb-4">
+                                <span class="w-3 h-3 rounded-full bg-surprise animate-pulse"></span>
+                                <h3
+                                    class="font-display font-bold text-xl uppercase group-hover:text-white transition-colors duration-500">
+                                    React / Vue.js</h3>
+                            </div>
+                            <p
+                                class="text-sm text-muted leading-relaxed group-hover:text-white/70 transition-colors duration-500">
+                                <span class="lang-en">Beginning to explore modern frontend frameworks for more
+                                    complex, component-driven user interfaces.</span>
+                                <span class="lang-id">Mulai menjelajahi framework frontend modern untuk
+                                    antarmuka pengguna berbasis komponen yang lebih kompleks.</span>
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================== -->
+            <!-- PHILOSOPHY NOTE -->
+            <!-- =============================== -->
+            <section class="mb-12 reveal-text">
+                <div class="bg-ink text-white p-8 md:p-12">
+                    <div class="max-w-3xl">
+                        <span class="text-xs font-mono text-surprise uppercase tracking-widest block mb-4"><span
+                                class="lang-en">My
+                                Approach</span><span class="lang-id">Pendekatan Saya</span></span>
+                        <blockquote class="font-display font-bold text-2xl md:text-4xl uppercase leading-tight mb-6">
+                            <span class="lang-en">"I don't claim to master everything.
+                                I claim to understand what I've built
+                                and know exactly where my gaps are."</span>
+                            <span class="lang-id">"Saya tidak mengklaim menguasai segalanya.
+                                Saya mengklaim memahami apa yang telah saya bangun
+                                dan tahu persis di mana kekurangan saya."</span>
+                        </blockquote>
+                        <p class="text-white/60 text-lg">
+                            <span class="lang-en">Every skill listed here has been applied in a real project.
+                                No padding, no "familiar with"—just honest, tested capability.</span>
+                            <span class="lang-id">Setiap skill yang tercantum di sini telah diterapkan dalam proyek
+                                nyata.
+                                Tidak ada pengembungan, tidak ada "familiar with"—hanya kemampuan jujur yang
+                                teruji.</span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-surface py-8 mt-auto">
+        <div
+            class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center text-muted text-sm font-mono">
+            <p>&copy; 2025 Zaki.Dev</p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                <a href="https://github.com/zakiyudin" target="_blank"
+                    class="hover:text-ink transition-colors">GitHub</a>
+                <a href="https://linkedin.com/in/zakiyudin" target="_blank"
+                    class="hover:text-ink transition-colors">LinkedIn</a>
+                <a href="mailto:zakiyudin@example.com" class="hover:text-ink transition-colors">Email</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- APP SCRIPT -->
+    <script src="../assets/app.js"></script>
+    <script src="../assets/lang.js"></script>
+</body>
+
+</html>

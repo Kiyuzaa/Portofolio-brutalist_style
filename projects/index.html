@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Zakiyudin</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;700&family=IBM+Plex+Sans:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- TAILWIND CONFIG -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#F4F3EF',
+                        surface: '#E6E4DE',
+                        ink: '#111111',
+                        muted: '#6B6B6B',
+                        accent: '#C1121F',
+                        surprise: '#B7F000',
+                    },
+                    fontFamily: {
+                        display: ['"IBM Plex Sans Condensed"', 'sans-serif'],
+                        body: ['"IBM Plex Sans"', 'sans-serif'],
+                    },
+                    animation: {
+                        'reveal': 'revealUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    },
+                    keyframes: {
+                        revealUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .reveal-text {
+                @apply opacity-0 translate-y-5;
+            }
+            .reveal-active {
+                @apply opacity-100 translate-y-0 transition-all duration-700 ease-out;
+            }
+        }
+    </style>
+    <style>
+        html.en .lang-id {
+            display: none !important;
+        }
+
+        html.id .lang-en {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-paper text-ink font-body antialiased selection:bg-surprise selection:text-ink min-h-screen flex flex-col justify-between">
+
+    <!-- NAV -->
+    <nav class="fixed top-0 w-full z-50 bg-paper border-b border-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <!-- Logo -->
+                <a href="../index.html"
+                    class="font-display font-bold text-xl tracking-tight hover:text-accent transition-colors">
+                    ZAKI.DEV
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="../index.html"
+                        class="text-sm font-medium uppercase tracking-wide hover:text-accent transition-colors">Home</a>
+                    <a href="index.html" class="text-sm font-bold uppercase tracking-wide text-accent">Projects</a>
+                    <a href="../about/index.html"
+                        class="text-sm font-medium uppercase tracking-wide hover:text-accent transition-colors">About</a>
+                    <a href="../skills/index.html"
+                        class="text-sm font-medium uppercase tracking-wide hover:text-accent transition-colors">Skills</a>
+                    <a href="../contact/index.html"
+                        class="text-sm font-medium uppercase tracking-wide hover:text-accent transition-colors">Contact</a>
+                    <a href="../cv/index.html"
+                        class="px-4 py-2 border border-ink text-sm font-bold uppercase hover:bg-ink hover:text-white transition-colors">Download
+                        CV</a>
+                    <button data-lang-toggle
+                        class="px-3 py-1 border-2 border-accent text-sm font-mono font-bold text-accent hover:bg-accent hover:text-white transition-colors tracking-wider"
+                        aria-label="Switch language">ID</button>
+                </div>
+
+                <!-- Mobile: Lang Toggle + Hamburger -->
+                <div class="flex items-center space-x-3 md:hidden">
+                    <button data-lang-toggle
+                        class="px-2 py-1 border-2 border-accent text-xs font-mono font-bold text-accent hover:bg-accent hover:text-white transition-colors"
+                        aria-label="Switch language">ID</button>
+                    <button id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle navigation"
+                        class="p-2 text-ink hover:text-accent focus:outline-none border border-transparent focus:border-ink">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobileMenu"
+            class="hidden md:hidden fixed top-0 left-0 w-full h-screen bg-paper z-40 flex flex-col p-6 overflow-y-auto">
+
+            <div class="flex justify-between items-center mb-12">
+                <span class="font-display font-bold text-xl tracking-tight text-muted">MENU</span>
+                <button id="menuCloseBtn" aria-label="Close navigation"
+                    class="p-2 text-ink hover:text-accent focus:outline-none border border-transparent focus:border-ink">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="flex flex-col space-y-6">
+                <a href="index.html" class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">01</span>
+                    <span
+                        class="font-display text-4xl font-bold text-ink group-hover:text-accent group-hover:translate-x-2 transition-transform duration-200">Projects</span>
+                </a>
+                <a href="../about/index.html" class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">02</span>
+                    <span
+                        class="font-display text-4xl font-bold text-ink group-hover:text-accent group-hover:translate-x-2 transition-transform duration-200">About</span>
+                </a>
+                <a href="../skills/index.html" class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">03</span>
+                    <span
+                        class="font-display text-4xl font-bold text-ink group-hover:text-accent group-hover:translate-x-2 transition-transform duration-200">Skills</span>
+                </a>
+                <a href="../contact/index.html"
+                    class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">04</span>
+                    <span
+                        class="font-display text-4xl font-bold text-ink group-hover:text-accent group-hover:translate-x-2 transition-transform duration-200">Contact</span>
+                </a>
+                <a href="../cv/index.html" class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">05</span>
+                    <span
+                        class="font-display text-4xl font-bold text-ink group-hover:text-accent group-hover:translate-x-2 transition-transform duration-200">Download
+                        CV</span>
+                </a>
+            </nav>
+
+            <div class="mt-auto pt-12 text-sm text-muted font-mono">
+                <p>&copy; 2025 Zaki.Dev</p>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <main class="flex-grow pt-24 pb-20 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto">
+
+            <!-- Header -->
+            <header class="mb-16 reveal-text">
+                <div class="flex items-baseline space-x-4 mb-2">
+                    <h1
+                        class="font-display font-bold text-6xl md:text-8xl uppercase tracking-tight leading-none text-ink">
+                        <span class="lang-en">Selected<br class="sm:hidden"> Works</span>
+                        <span class="lang-id">Karya<br class="sm:hidden"> Pilihan</span>
+                    </h1>
+                    <span class="hidden sm:inline-block font-mono text-sm text-accent">(2023–2025)</span>
+                </div>
+                <p class="text-xl md:text-2xl text-muted max-w-2xl mt-6 border-l-2 border-accent pl-6 lang-en">
+                    Selected projects that reflect how I learn and think about systems.
+                </p>
+                <p class="text-xl md:text-2xl text-muted max-w-2xl mt-6 border-l-2 border-accent pl-6 lang-id">
+                    Proyek-proyek pilihan yang mencerminkan cara saya belajar dan berpikir tentang sistem.
+                </p>
+            </header>
+
+            <!-- Projects Editorial List -->
+            <div class="border-t border-ink">
+
+                <!-- 01 ECOMART (Flagship) -->
+                <article
+                    class="group border-b border-ink py-10 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 reveal-text">
+                    <!-- Index -->
+                    <div class="lg:col-span-1">
+                        <span class="font-mono text-sm font-bold text-accent">01</span>
+                    </div>
+                    <!-- Content -->
+                    <div class="lg:col-span-11 flex flex-col md:flex-row gap-8 justify-between items-start">
+                        <div class="space-y-4 max-w-3xl">
+                            <h2
+                                class="font-display font-bold text-5xl md:text-7xl uppercase text-ink group-hover:text-accent transition-colors duration-200">
+                                EcoMart
+                            </h2>
+                            <p class="text-lg md:text-xl leading-relaxed text-ink/90 max-w-2xl lang-en">
+                                A sustainable marketplace web app designed to facilitate the buying and selling of
+                                eco-friendly and recycled products. Focuses on clean data structures and user-friendly
+                                inventory management.
+                            </p>
+                            <p class="text-lg md:text-xl leading-relaxed text-ink/90 max-w-2xl lang-id">
+                                Aplikasi web marketplace berkelanjutan yang dirancang untuk memfasilitasi jual beli
+                                produk ramah lingkungan dan daur ulang. Fokus pada struktur data yang rapi dan
+                                manajemen inventaris yang mudah digunakan.
+                            </p>
+                            <!-- Meta -->
+                            <div class="flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm text-muted uppercase pt-2">
+                                <span>Laravel</span>
+                                <span>/</span>
+                                <span>MySQL</span>
+                                <span>/</span>
+                                <span>JavaScript</span>
+                                <span>/</span>
+                                <span>Tailwind</span>
+                                <span class="text-ink font-bold border-l border-muted pl-6 ml-2 lang-en">Completed —
+                                    Local</span>
+                                <span class="text-ink font-bold border-l border-muted pl-6 ml-2 lang-id">Selesai —
+                                    Lokal</span>
+                            </div>
+                        </div>
+
+                        <!-- CTA -->
+                        <div class="mt-4 md:mt-0 pt-2">
+                            <a href="ecomart.html"
+                                class="inline-flex items-center text-lg font-bold uppercase tracking-wide border-b-2 border-transparent group-hover:border-accent group-hover:text-accent transition-all duration-200">
+                                <span class="lang-en">View Details</span>
+                                <span class="lang-id">Lihat Detail</span>
+                                <span
+                                    class="ml-2 transform group-hover:translate-x-1 transition-transform duration-200">&rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 02 ECOQUEST -->
+                <article
+                    class="group border-b border-surface hover:border-ink transition-colors duration-300 py-10 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 reveal-text">
+                    <div class="lg:col-span-1">
+                        <span class="font-mono text-sm text-muted group-hover:text-ink">02</span>
+                    </div>
+                    <div class="lg:col-span-11 flex flex-col md:flex-row gap-8 justify-between items-start">
+                        <div class="space-y-3 max-w-3xl">
+                            <h2
+                                class="font-display font-bold text-4xl md:text-6xl uppercase text-ink group-hover:text-muted transition-colors duration-200">
+                                EcoQuest: Mission Earth
+                            </h2>
+                            <p
+                                class="text-lg leading-relaxed text-muted group-hover:text-ink transition-colors duration-200 max-w-2xl lang-en">
+                                An educational web game about environmental sustainability. Features level progression,
+                                score tracking, and interactive mission objectives to teach eco-awareness.
+                            </p>
+                            <p
+                                class="text-lg leading-relaxed text-muted group-hover:text-ink transition-colors duration-200 max-w-2xl lang-id">
+                                Game web edukasi tentang keberlanjutan lingkungan. Fitur progresi level,
+                                pelacakan skor, dan misi interaktif untuk mengajarkan kesadaran lingkungan.
+                            </p>
+                            <div class="flex flex-wrap gap-x-4 gap-y-2 font-mono text-xs text-muted uppercase pt-1">
+                                <span>HTML</span> / <span>CSS</span> / <span>JavaScript</span>
+                                <span class="border-l border-surface pl-4 ml-2">Prototype</span>
+                            </div>
+                        </div>
+                        <div class="mt-2 md:mt-0">
+                            <a href="ecoquest.html"
+                                class="inline-flex items-center text-base font-bold uppercase tracking-wide border-b border-transparent group-hover:border-ink transition-all duration-200">
+                                <span class="lang-en">View Details</span><span class="lang-id">Lihat Detail</span>
+                                &rarr;
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 03 MELTINGPOP -->
+                <article
+                    class="group border-b border-ink py-10 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 reveal-text">
+                    <div class="lg:col-span-1">
+                        <span class="font-mono text-sm text-muted group-hover:text-ink">03</span>
+                    </div>
+                    <div class="lg:col-span-11 flex flex-col md:flex-row gap-8 justify-between items-start">
+                        <div class="space-y-4 max-w-3xl">
+                            <div class="flex items-center gap-3">
+                                <h2
+                                    class="font-display font-bold text-4xl md:text-6xl uppercase text-ink group-hover:text-accent transition-colors duration-200">
+                                    MeltingPop
+                                </h2>
+                                <span
+                                    class="px-2 py-0.5 bg-surprise text-ink text-xs font-mono font-bold uppercase hidden sm:inline-block">Client</span>
+                            </div>
+                            <p
+                                class="text-lg leading-relaxed text-muted group-hover:text-ink transition-colors duration-200 max-w-2xl lang-en">
+                                A virtual community space on Roblox — built for Infipop. Featuring music player,
+                                dance area, photobooth, podcast room, and interactive experiences.
+                                My role: Scripter (Lua) in a team of 3.
+                            </p>
+                            <p
+                                class="text-lg leading-relaxed text-muted group-hover:text-ink transition-colors duration-200 max-w-2xl lang-id">
+                                Ruang komunitas virtual di Roblox — dibangun untuk Infipop. Dilengkapi music player,
+                                area dansa, photobooth, ruang podcast, dan pengalaman interaktif.
+                                Peran saya: Scripter (Lua) dalam tim 3 orang.
+                            </p>
+                            <div class="flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm text-muted uppercase pt-2">
+                                <span>Roblox Studio</span>
+                                <span>/</span>
+                                <span>Lua</span>
+                                <span>/</span>
+                                <span class="lang-en">Team Project</span>
+                                <span class="lang-id">Proyek Tim</span>
+                                <span class="text-ink font-bold border-l border-muted pl-6 ml-2 lang-en">Published on
+                                    Roblox</span>
+                                <span class="text-ink font-bold border-l border-muted pl-6 ml-2 lang-id">Terbit di
+                                    Roblox</span>
+                            </div>
+                        </div>
+
+                        <!-- CTA -->
+                        <div class="mt-4 md:mt-0 pt-2">
+                            <a href="meltingpop.html"
+                                class="inline-flex items-center text-lg font-bold uppercase tracking-wide border-b-2 border-transparent group-hover:border-accent group-hover:text-accent transition-all duration-200">
+                                <span class="lang-en">View Details</span>
+                                <span class="lang-id">Lihat Detail</span>
+                                <span
+                                    class="ml-2 transform group-hover:translate-x-1 transition-transform duration-200">&rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-surface py-8 mt-auto">
+        <div
+            class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center text-muted text-sm font-mono">
+            <p>&copy; 2025 Zaki.Dev</p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                <a href="https://github.com/zakiyudin" target="_blank"
+                    class="hover:text-ink transition-colors">GitHub</a>
+                <a href="https://linkedin.com/in/zakiyudin" target="_blank"
+                    class="hover:text-ink transition-colors">LinkedIn</a>
+                <a href="mailto:zakiyudin@example.com" class="hover:text-ink transition-colors">Email</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- APP SCRIPT -->
+    <script src="../assets/app.js"></script>
+    <script src="../assets/lang.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Zakiyudin</title>
+    <meta name="description"
+        content="Get in touch with Zakiyudin Muhammad Syafiq — open to opportunities, collaboration, and conversations about software development.">
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;700&family=IBM+Plex+Sans:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- TAILWIND CONFIG -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#F4F3EF',
+                        surface: '#E6E4DE',
+                        ink: '#111111',
+                        muted: '#6B6B6B',
+                        accent: '#C1121F',
+                        surprise: '#B7F000',
+                    },
+                    fontFamily: {
+                        display: ['"IBM Plex Sans Condensed"', 'sans-serif'],
+                        body: ['"IBM Plex Sans"', 'sans-serif'],
+                    },
+                    animation: {
+                        'reveal': 'revealUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    },
+                    keyframes: {
+                        revealUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .reveal-text {
+                @apply opacity-0 translate-y-5;
+            }
+            .reveal-active {
+                @apply opacity-100 translate-y-0 transition-all duration-700 ease-out;
+            }
+        }
+    </style>
+    <style>
+        html.en .lang-id {
+            display: none !important;
+        }
+
+        html.id .lang-en {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-paper text-ink font-body antialiased selection:bg-surprise selection:text-ink min-h-screen flex flex-col justify-between">
+
+    <!-- NAV -->
+    <nav class="fixed top-0 w-full z-50 bg-paper border-b border-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <!-- Logo -->
+                <a href="../index.html"
+                    class="font-display font-bold text-xl tracking-tight hover:text-accent transition-colors">
+                    ZAKI.DEV
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="../index.html"
+                        class="text-sm font-medium uppercase tracking-wide hover:text-accent transition-colors">Home</a>
+                    <a href="../projects/index.html"
+                        class="text-sm font-medium uppercase tracking-wide hover:text-accent transition-colors">Projects</a>
+                    <a href="../about/index.html"
+                        class="text-sm font-medium uppercase tracking-wide hover:text-accent transition-colors">About</a>
+                    <a href="../skills/index.html"
+                        class="text-sm font-medium uppercase tracking-wide hover:text-accent transition-colors">Skills</a>
+                    <a href="index.html" class="text-sm font-bold uppercase tracking-wide text-accent">Contact</a>
+                    <a href="../cv/index.html"
+                        class="px-4 py-2 border border-ink text-sm font-bold uppercase hover:bg-ink hover:text-white transition-colors">Download
+                        CV</a>
+                    <button data-lang-toggle
+                        class="px-3 py-1 border-2 border-accent text-sm font-mono font-bold text-accent hover:bg-accent hover:text-white transition-colors tracking-wider"
+                        aria-label="Switch language">ID</button>
+                </div>
+
+                <!-- Mobile: Lang Toggle + Hamburger -->
+                <div class="flex items-center space-x-3 md:hidden">
+                    <button data-lang-toggle
+                        class="px-2 py-1 border-2 border-accent text-xs font-mono font-bold text-accent hover:bg-accent hover:text-white transition-colors"
+                        aria-label="Switch language">ID</button>
+                    <button id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle navigation"
+                        class="p-2 text-ink hover:text-accent focus:outline-none border border-transparent focus:border-ink">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobileMenu"
+            class="hidden md:hidden fixed top-0 left-0 w-full h-screen bg-paper z-40 flex flex-col p-6 overflow-y-auto">
+
+            <div class="flex justify-between items-center mb-12">
+                <span class="font-display font-bold text-xl tracking-tight text-muted">MENU</span>
+                <button id="menuCloseBtn" aria-label="Close navigation"
+                    class="p-2 text-ink hover:text-accent focus:outline-none border border-transparent focus:border-ink">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="flex flex-col space-y-6">
+                <a href="../projects/index.html"
+                    class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">01</span>
+                    <span
+                        class="font-display text-4xl font-bold text-ink group-hover:text-accent group-hover:translate-x-2 transition-transform duration-200">Projects</span>
+                </a>
+                <a href="../about/index.html" class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">02</span>
+                    <span
+                        class="font-display text-4xl font-bold text-ink group-hover:text-accent group-hover:translate-x-2 transition-transform duration-200">About</span>
+                </a>
+                <a href="../skills/index.html" class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">03</span>
+                    <span
+                        class="font-display text-4xl font-bold text-ink group-hover:text-accent group-hover:translate-x-2 transition-transform duration-200">Skills</span>
+                </a>
+                <a href="index.html" class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">04</span>
+                    <span
+                        class="font-display text-4xl font-bold text-accent group-hover:translate-x-2 transition-transform duration-200">Contact</span>
+                </a>
+                <a href="../cv/index.html" class="group flex items-baseline space-x-4 border-b border-surface pb-4">
+                    <span class="text-xs font-mono text-accent">05</span>
+                    <span
+                        class="font-display text-4xl font-bold text-ink group-hover:text-accent group-hover:translate-x-2 transition-transform duration-200">Download
+                        CV</span>
+                </a>
+            </nav>
+
+            <div class="mt-auto pt-12 text-sm text-muted font-mono">
+                <p>&copy; 2025 Zaki.Dev</p>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <main class="flex-grow pt-24 pb-20 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto">
+
+            <!-- =============================== -->
+            <!-- HEADER -->
+            <!-- =============================== -->
+            <header class="mb-20 reveal-text">
+                <span class="text-xs font-mono text-accent uppercase tracking-widest block mb-4">04 — Contact</span>
+                <h1
+                    class="font-display font-bold text-6xl md:text-8xl lg:text-[9rem] uppercase tracking-tight leading-[0.85] text-ink mb-8">
+                    <span class="lang-en">Let's<br>Talk</span>
+                    <span class="lang-id">Mari<br>Bicara</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-muted max-w-2xl border-l-2 border-accent pl-6">
+                    <span class="lang-en">Whether it's an opportunity, a collaboration, or just a conversation about
+                        software — I'm always open to connecting.</span>
+                    <span class="lang-id">Baik itu peluang, kolaborasi, atau sekadar percakapan tentang
+                        software — saya selalu terbuka untuk terhubung.</span>
+                </p>
+            </header>
+
+            <!-- =============================== -->
+            <!-- MAIN GRID: FORM + INFO -->
+            <!-- =============================== -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 mb-24">
+
+                <!-- Contact Form -->
+                <div class="lg:col-span-7 reveal-text">
+                    <div class="flex items-baseline space-x-4 mb-8 border-b-2 border-ink pb-4">
+                        <span class="font-mono text-sm font-bold text-accent">01</span>
+                        <h2 class="font-display font-bold text-2xl md:text-3xl uppercase tracking-tight">
+                            <span class="lang-en">Send a Message</span>
+                            <span class="lang-id">Kirim Pesan</span>
+                        </h2>
+                    </div>
+
+                    <form id="contactForm" action="#" method="POST" class="space-y-8" novalidate>
+
+                        <!-- Name -->
+                        <div class="group">
+                            <label for="contact-name"
+                                class="block text-xs font-mono text-muted uppercase tracking-wider mb-2">
+                                <span class="lang-en">Your Name</span><span class="lang-id">Nama Anda</span> <span
+                                    class="text-accent">*</span>
+                            </label>
+                            <input type="text" id="contact-name" name="name" required autocomplete="name"
+                                placeholder="e.g. Ahmad Fauzi"
+                                class="w-full bg-transparent border-b-2 border-surface px-0 py-3 text-lg font-medium text-ink placeholder:text-muted/40 focus:outline-none focus:border-ink transition-colors duration-300">
+                        </div>
+
+                        <!-- Email -->
+                        <div class="group">
+                            <label for="contact-email"
+                                class="block text-xs font-mono text-muted uppercase tracking-wider mb-2">
+                                <span class="lang-en">Email Address</span><span class="lang-id">Alamat Email</span>
+                                <span class="text-accent">*</span>
+                            </label>
+                            <input type="email" id="contact-email" name="email" required autocomplete="email"
+                                placeholder="e.g. ahmad@company.com"
+                                class="w-full bg-transparent border-b-2 border-surface px-0 py-3 text-lg font-medium text-ink placeholder:text-muted/40 focus:outline-none focus:border-ink transition-colors duration-300">
+                        </div>
+
+                        <!-- Subject -->
+                        <div class="group">
+                            <label for="contact-subject"
+                                class="block text-xs font-mono text-muted uppercase tracking-wider mb-2">
+                                <span class="lang-en">Subject</span><span class="lang-id">Subjek</span>
+                            </label>
+                            <input type="text" id="contact-subject" name="subject"
+                                placeholder="e.g. Job Opportunity / Collaboration"
+                                class="w-full bg-transparent border-b-2 border-surface px-0 py-3 text-lg font-medium text-ink placeholder:text-muted/40 focus:outline-none focus:border-ink transition-colors duration-300">
+                        </div>
+
+                        <!-- Message -->
+                        <div class="group">
+                            <label for="contact-message"
+                                class="block text-xs font-mono text-muted uppercase tracking-wider mb-2">
+                                <span class="lang-en">Message</span><span class="lang-id">Pesan</span> <span
+                                    class="text-accent">*</span>
+                            </label>
+                            <textarea id="contact-message" name="message" rows="5" required
+                                placeholder="Tell me about your project, opportunity, or just say hello..."
+                                class="w-full bg-transparent border-2 border-surface p-4 text-base font-medium text-ink placeholder:text-muted/40 focus:outline-none focus:border-ink transition-colors duration-300 resize-y min-h-[140px]"></textarea>
+                        </div>
+
+                        <!-- Submit -->
+                        <div class="flex items-center space-x-6">
+                            <button type="submit" id="contact-submit"
+                                class="inline-flex items-center px-8 py-4 bg-ink text-white font-display font-bold text-lg uppercase tracking-wide hover:bg-accent transition-colors duration-300 group">
+                                <span class="lang-en">Send Message</span><span class="lang-id">Kirim Pesan</span>
+                                <span
+                                    class="ml-3 group-hover:translate-x-1 transition-transform duration-200">&rarr;</span>
+                            </button>
+                            <span id="form-status" class="text-sm font-mono text-muted hidden"></span>
+                        </div>
+
+                    </form>
+
+                    <!-- Form Status Messages -->
+                    <div id="form-success" class="hidden mt-8 p-6 border-2 border-surprise bg-surprise/10">
+                        <p class="font-display font-bold text-lg uppercase mb-1"><span class="lang-en">Message
+                                Sent!</span><span class="lang-id">Pesan Terkirim!</span></p>
+                        <p class="text-sm text-muted"><span class="lang-en">Thank you for reaching out. I'll get back to
+                                you as soon as
+                                possible.</span><span class="lang-id">Terima kasih sudah menghubungi. Saya akan segera
+                                membalas sesegera mungkin.</span></p>
+                    </div>
+
+                    <div id="form-error" class="hidden mt-8 p-6 border-2 border-accent bg-accent/10">
+                        <p class="font-display font-bold text-lg uppercase mb-1"><span class="lang-en">Something Went
+                                Wrong</span><span class="lang-id">Terjadi Kesalahan</span></p>
+                        <p class="text-sm text-muted"><span class="lang-en">Please try again or contact me directly via
+                                email.</span><span class="lang-id">Silakan coba lagi atau hubungi saya langsung via
+                                email.</span></p>
+                    </div>
+                </div>
+
+                <!-- Contact Info Sidebar -->
+                <div class="lg:col-span-5 reveal-text">
+                    <div class="flex items-baseline space-x-4 mb-8 border-b-2 border-ink pb-4">
+                        <span class="font-mono text-sm font-bold text-accent">02</span>
+                        <h2 class="font-display font-bold text-2xl md:text-3xl uppercase tracking-tight">
+                            <span class="lang-en">Direct Contact</span>
+                            <span class="lang-id">Kontak Langsung</span>
+                        </h2>
+                    </div>
+
+                    <div class="space-y-8">
+
+                        <!-- Email -->
+                        <div class="border-b border-surface pb-6 group">
+                            <span class="text-xs font-mono text-muted uppercase tracking-wider block mb-2">Email</span>
+                            <a href="mailto:zakiyudin@example.com"
+                                class="text-lg font-medium hover:text-accent transition-colors duration-200 inline-flex items-center">
+                                zakiyudin@example.com
+                                <span
+                                    class="ml-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">&nearr;</span>
+                            </a>
+                        </div>
+
+                        <!-- GitHub -->
+                        <div class="border-b border-surface pb-6 group">
+                            <span class="text-xs font-mono text-muted uppercase tracking-wider block mb-2">GitHub</span>
+                            <a href="https://github.com/zakiyudin" target="_blank"
+                                class="text-lg font-medium hover:text-accent transition-colors duration-200 inline-flex items-center">
+                                github.com/zakiyudin
+                                <span
+                                    class="ml-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">&nearr;</span>
+                            </a>
+                        </div>
+
+                        <!-- LinkedIn -->
+                        <div class="border-b border-surface pb-6 group">
+                            <span
+                                class="text-xs font-mono text-muted uppercase tracking-wider block mb-2">LinkedIn</span>
+                            <a href="https://linkedin.com/in/zakiyudin" target="_blank"
+                                class="text-lg font-medium hover:text-accent transition-colors duration-200 inline-flex items-center">
+                                linkedin.com/in/zakiyudin
+                                <span
+                                    class="ml-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">&nearr;</span>
+                            </a>
+                        </div>
+
+                        <!-- Location -->
+                        <div class="pb-6 group">
+                            <span
+                                class="text-xs font-mono text-muted uppercase tracking-wider block mb-2">Location</span>
+                            <span class="text-lg font-medium">Indonesia</span>
+                            <span class="block text-sm text-muted mt-1"><span class="lang-en">Available for remote
+                                    work</span><span class="lang-id">Tersedia untuk kerja remote</span></span>
+                        </div>
+
+                    </div>
+
+                    <!-- Availability Card -->
+                    <div class="mt-8 border-2 border-ink p-8 reveal-text">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <span class="w-3 h-3 rounded-full bg-surprise animate-pulse"></span>
+                            <span class="font-display font-bold text-lg uppercase"><span class="lang-en">Currently
+                                    Available</span><span class="lang-id">Saat Ini Tersedia</span></span>
+                        </div>
+                        <p class="text-sm text-muted leading-relaxed mb-4">
+                            <span class="lang-en">I'm actively seeking internship or junior developer positions.
+                                Open to both remote and on-site opportunities in Indonesia.</span>
+                            <span class="lang-id">Saya sedang aktif mencari posisi magang atau developer junior.
+                                Terbuka untuk peluang remote maupun on-site di Indonesia.</span>
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs font-mono border border-ink px-3 py-1 uppercase">Internship</span>
+                            <span class="text-xs font-mono border border-ink px-3 py-1 uppercase">Junior
+                                Role</span>
+                            <span class="text-xs font-mono border border-ink px-3 py-1 uppercase">Freelance</span>
+                        </div>
+                    </div>
+
+                    <!-- Response Time -->
+                    <div class="mt-6 p-6 bg-surface/50">
+                        <span class="text-xs font-mono text-muted uppercase tracking-wider block mb-1"><span
+                                class="lang-en">Typical
+                                Response Time</span><span class="lang-id">Waktu Respon Biasa</span></span>
+                        <span class="font-display font-bold text-2xl uppercase"><span class="lang-en">Within 24
+                                Hours</span><span class="lang-id">Dalam 24 Jam</span></span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- =============================== -->
+            <!-- FAQ / COMMON QUESTIONS -->
+            <!-- =============================== -->
+            <section class="mb-12">
+                <div class="flex items-baseline space-x-4 mb-10 border-b-2 border-ink pb-4 reveal-text">
+                    <span class="font-mono text-sm font-bold text-accent">03</span>
+                    <h2 class="font-display font-bold text-3xl md:text-4xl uppercase tracking-tight">
+                        <span class="lang-en">Common Questions</span>
+                        <span class="lang-id">Pertanyaan Umum</span>
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-0 border border-ink">
+
+                    <div class="p-8 border-b md:border-r border-ink reveal-text">
+                        <h3 class="font-display font-bold text-lg uppercase mb-3">
+                            <span class="lang-en">Are you available for hire?</span>
+                            <span class="lang-id">Apakah Anda tersedia untuk dipekerjakan?</span>
+                        </h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            <span class="lang-en">Yes. I'm currently open to internship positions, junior developer
+                                roles,
+                                and freelance project work. Both remote and on-site in Indonesia.</span>
+                            <span class="lang-id">Ya. Saat ini saya terbuka untuk posisi magang, peran developer junior,
+                                dan proyek freelance. Baik remote maupun on-site di Indonesia.</span>
+                        </p>
+                    </div>
+
+                    <div class="p-8 border-b border-ink reveal-text">
+                        <h3 class="font-display font-bold text-lg uppercase mb-3">
+                            <span class="lang-en">What kind of projects interest you?</span>
+                            <span class="lang-id">Proyek seperti apa yang menarik bagi Anda?</span>
+                        </h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            <span class="lang-en">Web applications with clear backend logic, data-driven systems,
+                                and projects where I can learn from senior developers and contribute
+                                meaningfully to a team.</span>
+                            <span class="lang-id">Aplikasi web dengan logika backend yang jelas, sistem berbasis data,
+                                dan proyek di mana saya bisa belajar dari developer senior dan berkontribusi
+                                secara bermakna dalam tim.</span>
+                        </p>
+                    </div>
+
+                    <div class="p-8 md:border-r border-ink reveal-text">
+                        <h3 class="font-display font-bold text-lg uppercase mb-3">
+                            <span class="lang-en">Can you work in a team?</span>
+                            <span class="lang-id">Bisakah Anda bekerja dalam tim?</span>
+                        </h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            <span class="lang-en">Absolutely. I value collaboration and understand that building good
+                                software is a team effort. I'm eager to learn from experienced
+                                developers and contribute where I can.</span>
+                            <span class="lang-id">Tentu saja. Saya menghargai kolaborasi dan memahami bahwa membangun
+                                software yang baik
+                                adalah upaya tim. Saya sangat ingin belajar dari developer berpengalaman
+                                dan berkontribusi di mana saya bisa.</span>
+                        </p>
+                    </div>
+
+                    <div class="p-8 reveal-text">
+                        <h3 class="font-display font-bold text-lg uppercase mb-3">
+                            <span class="lang-en">What's your preferred stack?</span>
+                            <span class="lang-id">Apa stack pilihan Anda?</span>
+                        </h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            <span class="lang-en">Laravel + MySQL for backend, Tailwind CSS + JavaScript for frontend.
+                                But I'm always open to learning new tools and frameworks that
+                                the team or project requires.</span>
+                            <span class="lang-id">Laravel + MySQL untuk backend, Tailwind CSS + JavaScript untuk
+                                frontend.
+                                Tapi saya selalu terbuka untuk mempelajari tools dan framework baru yang
+                                dibutuhkan tim atau proyek.</span>
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-surface py-8 mt-auto">
+        <div
+            class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center text-muted text-sm font-mono">
+            <p>&copy; 2025 Zaki.Dev</p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                <a href="https://github.com/zakiyudin" target="_blank"
+                    class="hover:text-ink transition-colors">GitHub</a>
+                <a href="https://linkedin.com/in/zakiyudin" target="_blank"
+                    class="hover:text-ink transition-colors">LinkedIn</a>
+                <a href="mailto:zakiyudin@example.com" class="hover:text-ink transition-colors">Email</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- APP SCRIPT -->
+    <script src="../assets/app.js"></script>
+
+    <!-- CONTACT FORM HANDLER -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('contactForm');
+            const submitBtn = document.getElementById('contact-submit');
+            const formSuccess = document.getElementById('form-success');
+            const formError = document.getElementById('form-error');
+
+            if (!form) return;
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                // Basic client-side validation
+                const name = document.getElementById('contact-name').value.trim();
+                const email = document.getElementById('contact-email').value.trim();
+                const message = document.getElementById('contact-message').value.trim();
+
+                if (!name || !email || !message) {
+                    formError.classList.remove('hidden');
+                    formError.querySelector('p:first-child').textContent = 'Missing Fields';
+                    formError.querySelector('p:last-child').textContent = 'Please fill in all required fields.';
+                    setTimeout(() => formError.classList.add('hidden'), 4000);
+                    return;
+                }
+
+                // Email format check
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    formError.classList.remove('hidden');
+                    formError.querySelector('p:first-child').textContent = 'Invalid Email';
+                    formError.querySelector('p:last-child').textContent = 'Please enter a valid email address.';
+                    setTimeout(() => formError.classList.add('hidden'), 4000);
+                    return;
+                }
+
+                // Simulate send (no backend yet)
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = 'Sending... <span class="ml-3 animate-pulse">●</span>';
+
+                setTimeout(() => {
+                    // Show success
+                    formSuccess.classList.remove('hidden');
+                    formError.classList.add('hidden');
+                    form.reset();
+
+                    // Reset button
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = 'Send Message <span class="ml-3 group-hover:translate-x-1 transition-transform duration-200">&rarr;</span>';
+
+                    // Auto-hide success after 6s
+                    setTimeout(() => formSuccess.classList.add('hidden'), 6000);
+                }, 1500);
+            });
+        });
+    </script>
+    <script src="../assets/lang.js"></script>
+</body>
+
+</html>
